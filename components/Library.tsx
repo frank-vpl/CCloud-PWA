@@ -703,7 +703,11 @@ export function Settings() {
             ایمیل
           </a>
           <span dir="ltr">h3dev.pira@gmail.com</span>
-          <Copy label="کپی ایمیل" text="h3dev.pira@gmail.com" />
+          <Copy
+            label="کپی ایمیل"
+            text="h3dev.pira@gmail.com"
+            toast="ایمیل کپی شد"
+          />
         </div>
       </div>
       <div className="about" dir="ltr">

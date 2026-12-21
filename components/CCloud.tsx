@@ -105,7 +105,15 @@ function Bar({ film }: { film?: Film }) {
         </div>
       )}
       <div className="barTools">
-        {film && <Copy text={describe(film)} label="کپی مشخصات" />}
+        {film && (
+          <Copy
+            text={describe(film)}
+            label="کپی مشخصات"
+            toast={
+              "متن " + (film.type === "movie" ? "فیلم" : "سریال") + " کپی شد"
+            }
+          />
+        )}
         {tools.map(([id, Icon, label, click]) => {
           if (
             (id === "refresh" && !feeds.includes(tab)) ||
