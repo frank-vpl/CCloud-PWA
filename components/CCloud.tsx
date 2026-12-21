@@ -483,7 +483,7 @@ export default function CCloud() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        film: (film.type === "movie" ? "m" : "s") + film.id,
+        film: film.botKey || (film.type === "movie" ? "m" : "s") + film.id,
         add: !remove,
       }),
     })

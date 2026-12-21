@@ -127,6 +127,7 @@ function Choices({
     if (!selection || trailer(s)) return;
     e.preventDefault();
     const film =
+      selection.film.botKey ||
       (selection.film.type === "movie" ? "m" : "s") + selection.film.id;
     try {
       const response = await fetch("/api/record", {

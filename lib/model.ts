@@ -3,6 +3,7 @@ export type Source = { id: number; quality: string; type: string; url: string };
 export type Tag = { id: number; title: string; image: string };
 export type Film = {
   id: number;
+  botKey?: string;
   type: "movie" | "serie" | "series";
   title: string;
   description: string;

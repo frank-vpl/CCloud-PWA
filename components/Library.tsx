@@ -57,7 +57,7 @@ export function Favorites() {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            film: (f.type === "movie" ? "m" : "s") + f.id,
+            film: f.botKey || (f.type === "movie" ? "m" : "s") + f.id,
             add: true,
           }),
         }).catch(() => {});
@@ -253,7 +253,9 @@ export function Records({ downloads = false }: { downloads?: boolean }) {
                       method: "POST",
                       headers: { "Content-Type": "application/json" },
                       body: JSON.stringify({
-                        film: (x.film.type === "movie" ? "m" : "s") + x.film.id,
+                        film:
+                          x.film.botKey ||
+                          (x.film.type === "movie" ? "m" : "s") + x.film.id,
                       }),
                     }).catch(() => {});
                 }}

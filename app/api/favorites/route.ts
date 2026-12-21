@@ -21,6 +21,7 @@ type BotFilm = {
   cover: string;
   image: string;
   at: number;
+  key?: string;
   links: { url: string; label: string; trailer?: boolean }[];
 };
 export async function GET(req: Request) {
@@ -31,9 +32,7 @@ export async function GET(req: Request) {
     return Response.json({ error: "login" }, { status: 401, headers });
   try {
     const response = await fetch(
-      (process.env.CCLOUD_BOT_URL || "http://127.0.0.1:48081") +
-        "/internal/history?sid=" +
-        match[1],
+      "http://127.0.0.1:48081/internal/history?sid=" + match[1],
       {
         cache: "no-store",
         signal: AbortSignal.timeout(8000),
@@ -46,6 +45,7 @@ export async function GET(req: Request) {
       {
         films: data.films.map((f) => ({
           id: f.id,
+          botKey: f.key,
           type: f.serie ? "serie" : "movie",
           title: f.title,
           description: [
@@ -102,22 +102,18 @@ export async function POST(req: Request) {
   if (!payload.clear && !/^[ms][1-9]\d{0,15}$/.test(String(payload.film || "")))
     return Response.json({ error: "invalid" }, { status: 400, headers });
   try {
-    const response = await fetch(
-      (process.env.CCLOUD_BOT_URL || "http://127.0.0.1:48081") +
-        "/internal/favorites",
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          sid: match[1],
-          film: payload.film,
-          add: !!payload.add,
-          clear: !!payload.clear,
-        }),
-        cache: "no-store",
-        signal: AbortSignal.timeout(8000),
-      },
-    );
+    const response = await fetch("http://127.0.0.1:48081/internal/favorites", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        sid: match[1],
+        film: payload.film,
+        add: !!payload.add,
+        clear: !!payload.clear,
+      }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(8000),
+    });
     return Response.json(await response.json(), {
       status: response.status,
       headers,

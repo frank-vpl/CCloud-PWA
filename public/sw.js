@@ -1,6 +1,6 @@
 // Cache only same-origin presentation assets. Never store API responses or third-party media.
 const prefix = 'ccloud-shell-'
-const version = prefix + '2.2.9-2'
+const version = prefix + '2.2.9-3'
 const local = /^\/(?:_next\/static\/|fonts\/|images\/|icon-\d+\.png$|manifest\.webmanifest$)/
 self.addEventListener('install', (event) => {
   event.waitUntil(
