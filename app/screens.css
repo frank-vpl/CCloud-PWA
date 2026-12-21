@@ -1322,3 +1322,36 @@ dialog::backdrop {
 .buyButton:active {
   transform: scale(0.98);
 }
+.profileCard {
+  flex-wrap: wrap;
+}
+.profileBars {
+  flex-basis: 100%;
+  display: grid;
+  gap: 12px;
+  margin-top: 4px;
+}
+.profileBar span {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  opacity: 0.85;
+  margin-bottom: 6px;
+}
+.profileBar b {
+  color: #ffb3bf;
+}
+.barTrack {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.barTrack i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fa1031, #ff5c73);
+  box-shadow: 0 0 12px rgba(250, 16, 49, 0.55);
+  transition: width 0.5s ease;
+}

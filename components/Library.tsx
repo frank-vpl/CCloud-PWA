@@ -307,6 +307,10 @@ type Account = {
   username?: string;
   name?: string;
   admin?: boolean;
+  dailyUsed?: number;
+  dailyLimit?: number;
+  favCount?: number;
+  favCapacity?: number | null;
 };
 function Profile() {
   const [me, setMe] = useState<Account | null>(null);
@@ -357,6 +361,57 @@ function Profile() {
         <button className="profileLogout" onClick={() => setConfirm(true)}>
           خروج
         </button>
+        <div className="profileBars">
+          <div className="profileBar">
+            <span>
+              دانلود امروز
+              <b>
+                {active || me.admin
+                  ? "نامحدود"
+                  : fa(me.dailyUsed || 0) + " از " + fa(me.dailyLimit || 0)}
+              </b>
+            </span>
+            <div className="barTrack">
+              <i
+                style={{
+                  width:
+                    (active || me.admin
+                      ? 100
+                      : Math.min(
+                          100,
+                          ((me.dailyUsed || 0) /
+                            Math.max(1, me.dailyLimit || 1)) *
+                            100,
+                        )) + "%",
+                }}
+              />
+            </div>
+          </div>
+          <div className="profileBar">
+            <span>
+              علاقه‌مندی‌ها
+              <b>
+                {me.favCapacity == null
+                  ? fa(me.favCount || 0) + " · نامحدود"
+                  : fa(me.favCount || 0) + " از " + fa(me.favCapacity)}
+              </b>
+            </span>
+            <div className="barTrack">
+              <i
+                style={{
+                  width:
+                    (me.favCapacity == null
+                      ? 100
+                      : Math.min(
+                          100,
+                          ((me.favCount || 0) / Math.max(1, me.favCapacity)) *
+                            100,
+                        )) + "%",
+                }}
+              />
+            </div>
+          </div>
+        </div>
       </section>
       {!me.admin && (
         <a
