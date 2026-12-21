@@ -1821,3 +1821,16 @@ dialog::backdrop {
   border-color: rgba(0, 0, 0, 0.06);
   box-shadow: 0 14px 36px rgba(196, 13, 39, 0.12);
 }
+:root[data-theme="light"] .playerChips a,
+:root[data-theme="light"] .playerChips button,
+:root[data-theme="light"] .playerInstallList a,
+:root[data-theme="light"] .playerInstallList button {
+  border-color: rgba(0, 0, 0, 0.1);
+  background: #fff;
+  color: #17171d;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+:root[data-theme="light"] .playerHelp {
+  border-color: rgba(0, 0, 0, 0.08);
+  background: #fff;
+}
