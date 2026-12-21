@@ -1,0 +1,322 @@
+// Same transport shape as Film.json() in Android. Links remain HTTP when supplied as HTTP.
+export type Source = { id: number; quality: string; type: string; url: string };
+export type Tag = { id: number; title: string; image: string };
+export type Film = {
+  id: number;
+  type: "movie" | "serie" | "series";
+  title: string;
+  description: string;
+  duration: string;
+  year: number;
+  imdb: number;
+  rating: number;
+  image: string;
+  cover: string;
+  genres: Tag[];
+  country: Tag[];
+  sources: Source[];
+};
+export type Episode = {
+  id: number;
+  title: string;
+  description: string;
+  duration: string;
+  image: string;
+  sources: Source[];
+};
+export type Season = { title: string; episodes: Episode[] };
+export type Page = {
+  films: Film[];
+  tags: Tag[];
+  seasons: Season[];
+  more: boolean;
+};
+export type Action = "stream" | "download";
+export const appStore = "https://apps.apple.com/app/id650377962";
+export const fa = (v: string | number) =>
+  String(v).replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
+export const key = (f: Film) => f.type + ":" + f.id;
+export const isMovie = (f: Film) => f.type === "movie";
+export const kind = (f: Film) => (isMovie(f) ? "فیلم" : "سریال");
+export const ink = (s: string) => /[^\p{White_Space}\p{Cf}\p{Cc}]/u.test(s);
+const txt = (v: unknown) =>
+  typeof v === "string" || typeof v === "number" ? String(v).trim() : "";
+const id = (v: unknown) =>
+  Number.isSafeInteger(Number(v)) && Number(v) > 0 ? Number(v) : 0;
+const objects = (v: unknown): Record<string, unknown>[] =>
+  Array.isArray(v)
+    ? v.filter((x) => x && typeof x === "object" && !Array.isArray(x))
+    : [];
+export function visibleTitle(v: string) {
+  if (!ink(v)) return false;
+  let arabic = false;
+  for (const c of v) {
+    if (!/\p{L}/u.test(c)) continue;
+    if (/\p{Script=Latin}/u.test(c)) return true;
+    if (/\p{Script=Arabic}/u.test(c)) arabic = true;
+  }
+  return !arabic;
+}
+export function visibleCountry(s: string) {
+  const clean = s
+    .toLowerCase()
+    .replace(/[\s\u200c\u200f\u200eـَُِ]/g, "")
+    .replace(/ي/g, "ی");
+  return ![
+    "",
+    "iran",
+    "ایران",
+    "ایراناسلامی",
+    "جمهوریاسلامیایران",
+    "islamicrepublicofiran",
+    "iran,islamicrepublicof",
+    "iran(islamicrepublicof)",
+  ].includes(clean);
+}
+export function field(text: string, ...names: string[]) {
+  for (const line of text.split(/\r?\n/)) {
+    const index = line.search(/[:：]/);
+    if (
+      index < 0 ||
+      !names.some((n) => line.slice(0, index).trim().startsWith(n))
+    )
+      continue;
+    const s = line.slice(index + 1).trim();
+    if (ink(s)) return s;
+  }
+  return "";
+}
+export const nameOf = (f: Film) =>
+  field(
+    f.description,
+    "نام پارسی",
+    "نام فارسی",
+    "عنوان فارسی",
+    "عنوان پارسی",
+  ) || f.title;
+export function story(text: string) {
+  const found: string[] = [];
+  let started = false,
+    fallback = "";
+  for (const line of text
+    .split(/\r?\n/)
+    .map((x) => x.trim())
+    .filter(Boolean)) {
+    const p = line.search(/[:：]/);
+    if (/^(خلاصه|داستان فیلم|داستان سریال|Synopsis|درباره فیلم)/.test(line)) {
+      if (started && found.length && line.startsWith("درباره")) break;
+      started = true;
+      if (p >= 0) found.push(line.slice(p + 1).trim());
+      else if (line.length > 24) found.push(line);
+    } else if (/^(زیرنویس|دوبله|برای تماش|وضعیت|دانلود)/.test(line)) {
+      if (started) break;
+    } else if (started) {
+      if (p >= 0 && p <= 18) break;
+      found.push(line);
+    } else if (!fallback && p < 0) fallback = line;
+  }
+  return found.join(" ").trim() || fallback;
+}
+export const facts = (f: Film) =>
+  [
+    f.year ? fa(f.year) : "",
+    f.duration && f.duration !== "N/A"
+      ? fa(f.duration.replace(/\s*min/i, " دقیقه"))
+      : "",
+    ...f.genres.slice(0, 3).map((g) => g.title),
+  ].filter(Boolean);
+export const describe = (f: Film) =>
+  [
+    nameOf(f),
+    nameOf(f) !== f.title ? f.title : "",
+    [
+      ...facts(f),
+      f.imdb ? "IMDb " + f.imdb.toFixed(1) + "/10" : "",
+      f.country.map((x) => x.title).join("، "),
+    ]
+      .filter(Boolean)
+      .join(" • "),
+    f.description,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+// Protect the outer VLC query without changing the order, case or signing of the inner query.
+export function webURL(input: unknown): string {
+  const raw = txt(input);
+  if (
+    raw.length > 16384 ||
+    /[\p{Cc}\\]/u.test(raw) ||
+    !/^https?:\/\/[^/?#\s]+(?:[/?#]|$)/i.test(raw)
+  )
+    return "";
+  const start = raw.indexOf("://") + 3;
+  const cut = raw.slice(start).search(/[/?#]/);
+  const head = cut === -1 ? raw : raw.slice(0, start + cut);
+  if (head.includes("@")) return "";
+  try {
+    const safe =
+      head +
+      raw.slice(head.length).replace(/[\[\]{}|^\x60 ]/g, encodeURIComponent);
+    const u = new URL(safe);
+    return u.hostname && !u.username && !u.password ? u.href : "";
+  } catch {
+    return "";
+  }
+}
+export type Platform = "ios" | "android" | "windows" | "desktop";
+export function platformOf(ua: string, touch = false): Platform {
+  if (/android/i.test(ua)) return "android";
+  if (/iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && touch))
+    return "ios";
+  if (/windows/i.test(ua)) return "windows";
+  return "desktop";
+}
+export const vlcInstall: Record<Platform, string> = {
+  ios: appStore,
+  android: "https://play.google.com/store/apps/details?id=org.videolan.vlc",
+  windows: "https://www.videolan.org/vlc/",
+  desktop: "https://www.videolan.org/vlc/",
+};
+export function vlcURL(
+  value: string,
+  action: Action = "stream",
+  platform: Platform = "ios",
+) {
+  const url = webURL(value);
+  if (!url) return "";
+  if (platform === "ios")
+    return (
+      "vlc-x-callback://x-callback-url/" +
+      action +
+      "?url=" +
+      encodeURIComponent(url)
+    );
+  if (action === "download") return url;
+  if (platform === "android") {
+    const u = new URL(url);
+    return (
+      "intent://" +
+      u.host +
+      u.pathname +
+      u.search +
+      "#Intent;scheme=" +
+      u.protocol.slice(0, -1) +
+      ";package=org.videolan.vlc;type=video/*;S.browser_fallback_url=" +
+      encodeURIComponent(vlcInstall.android) +
+      ";end"
+    );
+  }
+  // Windows VLC has no vlc:// handler; a .m3u playlist opens in VLC instead.
+  if (platform === "windows") return "/api/vlc?u=" + encodeURIComponent(url);
+  return "vlc://" + url;
+}
+export const trailer = (s: Source) => /تیزر|تریلر|trailer/i.test(s.quality);
+export const direct = (s: Source) =>
+  !(
+    /^(hls|m3u8|dash|mpd)$/i.test(s.type) ||
+    /\.(m3u8|mpd)(?:[?#]|$)/i.test(s.url)
+  );
+export const sourceName = (s: Source) =>
+  [s.quality || "کیفیت اصلی", s.type.toUpperCase()].filter(Boolean).join(" · ");
+export function preferred(all: Source[], quality: string) {
+  const choices = all.filter((s) => !trailer(s));
+  return (
+    (quality && choices.find((s) => s.quality.includes(quality))) || choices[0]
+  );
+}
+function parseSources(list: unknown): Source[] {
+  return objects(list)
+    .map((s) => ({
+      url: webURL(s.url),
+      type: txt(s.type),
+      quality: txt(s.quality),
+      id: id(s.id),
+    }))
+    .filter((s) => !!s.url);
+}
+function tags(list: unknown): Tag[] {
+  return objects(list)
+    .map((s) => ({ title: txt(s.title), id: id(s.id), image: webURL(s.image) }))
+    .filter((s) => ink(s.title));
+}
+export function unique<T>(items: T[], by: (v: T) => string | number) {
+  const seen = new Set<string | number>();
+  return items.filter((v) => {
+    const k = by(v);
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
+export function films(list: unknown, hint = ""): Film[] {
+  const result: Film[] = [];
+  for (const f of objects(list)) {
+    const type = txt(f.type) || hint;
+    const title = txt(f.title);
+    // Reject the original title before parsing artwork, links or alternate names.
+    if (
+      !id(f.id) ||
+      !visibleTitle(title) ||
+      (type !== "movie" && type !== "serie" && type !== "series")
+    )
+      continue;
+    result.push({
+      id: id(f.id),
+      type,
+      title,
+      description: txt(f.description),
+      year: id(f.year),
+      duration: txt(f.duration),
+      image: webURL(f.image),
+      cover: webURL(f.cover),
+      imdb: +txt(f.imdb) > 0 && +txt(f.imdb) <= 10 ? +txt(f.imdb) : 0,
+      rating: Number.isFinite(+txt(f.rating)) ? +txt(f.rating) : 0,
+      genres: tags(f.genres),
+      country: tags(f.country ?? f.countries),
+      sources: parseSources(f.sources),
+    });
+  }
+  return unique(result, key);
+}
+export function importFavorites(data: unknown) {
+  const list = Array.isArray(data)
+    ? data
+    : (data as { favorites?: unknown })?.favorites;
+  if (!Array.isArray(list)) throw Error("format");
+  return films(list);
+}
+export function parsePage(view: string, data: unknown): Page {
+  const rows =
+    view === "search" ? (data as { posters: unknown })?.posters : data;
+  if (!Array.isArray(rows) || (rows.length && !objects(rows).length))
+    throw Error("format");
+  const page: Page = { films: [], tags: [], seasons: [], more: false };
+  if (view === "countries" || view === "genres") {
+    page.tags = unique(
+      tags(rows).filter(
+        (x) => x.id > 0 && (view !== "countries" || visibleCountry(x.title)),
+      ),
+      (t) => t.id,
+    ).sort((a, b) => a.title.localeCompare(b.title, "fa"));
+  } else if (view === "seasons") {
+    page.seasons = objects(rows).map((s, si) => ({
+      title: txt(s.title) || "فصل " + fa(si + 1),
+      episodes: objects(s.episodes).map((e, ei) => ({
+        id: id(e.id),
+        title: txt(e.title) || "قسمت " + fa(ei + 1),
+        description: txt(e.description),
+        duration: txt(e.duration),
+        image: webURL(e.image),
+        sources: parseSources(e.sources),
+      })),
+    }));
+  } else {
+    page.films = films(
+      rows,
+      view === "movies" ? "movie" : view === "series" ? "serie" : "",
+    );
+    page.more = view !== "search" && rows.length > 0;
+  }
+  return page;
+}

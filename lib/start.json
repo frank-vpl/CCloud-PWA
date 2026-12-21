@@ -1,0 +1,994 @@
+{
+  "movies": [
+    {
+      "id": 36602,
+      "type": "movie",
+      "title": "What Lies Between Us",
+      "year": 2026,
+      "duration": "N/A",
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/ac47d6d35909df09f1f3af256de780bf.jpg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpg/e3e880868b469e19f84585a11a7ac13c.jpg",
+      "imdb": 7.4,
+      "genres": [
+        {
+          "id": 10,
+          "title": "درام"
+        },
+        {
+          "id": 21,
+          "title": "هیجان انگیز"
+        }
+      ],
+      "country": [
+        {
+          "id": 23,
+          "title": "دانمارک"
+        }
+      ],
+      "description": "نام پارسی:    آنچه میان ماست\nکارگردان:    Amalie Næsby Fick\nستارگان:    Sidse Babett Knudsen  , Viktor Garrison  , Sofie Gråbøl\nخلاصه داستان: یک جامعه کوچک حومه‌نشین با انتشار خبر تعرض جنسی ادعاشده به یک فرد ، دچار آشفتگی می‌شود. آن سوفی، مشاور املاک موفق، متوجه می‌شود که پسر خودش نیز در این ماجرا دست دارد. حالا او باید برای محافظت از پسرش و حفظ آبروی خانواده‌اش تلاش کند."
+    },
+    {
+      "id": 36601,
+      "type": "movie",
+      "title": "Zero A D The Birth of Christ ( نسخه پرده ای )",
+      "year": 2026,
+      "duration": null,
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/14373351940ee823839710e88370b264.jpg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpg/70599a41fa54f59e73d10e994cca88e9.jpg",
+      "imdb": 5.9,
+      "genres": [
+        {
+          "id": 21,
+          "title": "هیجان انگیز"
+        }
+      ],
+      "country": [
+        {
+          "id": 1,
+          "title": "امریکا"
+        }
+      ],
+      "description": "نام پارسی:       صفر میلادی تولد مسیح\nکارگردان: Alejandro Monteverde\nستارگان: Ben Mendelsohn, Deva Cassel, Jamie Ward ,Jim Caviezel ,Sam Worthington\nخلاصه داستان: با تولد عیسی مسیح، ستاره‌ای بر فراز بیت‌لحم می‌درخشد. اما زمانی که هیرودیس دستور قتل‌عام بی‌گناهان را صادر می‌کند، مریم و یوسف باید از کودکی که وعده نجات جهان به او داده شده، محافظت کنند."
+    },
+    {
+      "id": 36599,
+      "type": "movie",
+      "title": "You Cant Leave",
+      "year": 2026,
+      "duration": "99 min",
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/f4b2d510608ac9eee3978c8798381bfc.jpg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpg/bbeb913959c3a449ff9b0b00b4f9d08b.jpg",
+      "imdb": 4.5,
+      "genres": [
+        {
+          "id": 1,
+          "title": "ترسناک"
+        },
+        {
+          "id": 2,
+          "title": "اکشن"
+        },
+        {
+          "id": 21,
+          "title": "هیجان انگیز"
+        }
+      ],
+      "country": [
+        {
+          "id": 1,
+          "title": "امریکا"
+        }
+      ],
+      "description": "نام پارسی:     نمی‌ توانید بروید\nکارگردان:     Scott Windhauser\nستارگان:    Cameron Inman, Kristos Andrews, Paola Andino, Spencer Boldman ,Taylor Murphy\nخلاصه داستان: جست‌وجو برای یافتن دوستی گمشده، به کابوسی ماوراءالطبیعی بدل می‌شود. در جنگلی تاریک، کلبه‌ای متروکه شری باستانی را در خود پنهان کرده است. با فرارسیدن شب، دوستان باید از تعقیب‌کنندگان جان سالم به در ببرند، از چنگ سایه‌ها بگریزند و پیش از آنکه خیلی دیر شود، پرده از حقیقت بردارند."
+    },
+    {
+      "id": 36596,
+      "type": "movie",
+      "title": "Nowhere to Lay My Eyes",
+      "year": 2026,
+      "duration": "72 min",
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/53dbfc5cc759c543a2af3d3285a4c92c.jpg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpg/2d3de8333b13722445e45131653be5f3.jpg",
+      "imdb": 6.8,
+      "genres": [
+        {
+          "id": 9,
+          "title": "خانوادگی"
+        },
+        {
+          "id": 10,
+          "title": "درام"
+        },
+        {
+          "id": 36,
+          "title": "کره ای"
+        }
+      ],
+      "country": [
+        {
+          "id": 10,
+          "title": "کره جنوبی"
+        }
+      ],
+      "description": "نام پارسی:     جایی برای خیره شدن ندارم\nکارگردان:     Hong Sang-soo\nستارگان:    Kim Min-hee ,  Kwon Hae-hyo  , Minhee Kim\nخلاصه داستان: داستان زنی به‌نام سانگی که پس از ده سال به ملاقات مادرش در جزیره ججو می‌رود و با برادرش، ناپدری‌اش و دخترش دوباره دیدار می‌کند."
+    },
+    {
+      "id": 36595,
+      "type": "movie",
+      "title": "O M Operation Mole",
+      "year": 2026,
+      "duration": null,
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/63dd0ebe6bc3730cc9d0602b3300db66.jpg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpg/8bd905a67112443f428e5ff2e21c35aa.jpg",
+      "imdb": 8.2,
+      "genres": [
+        {
+          "id": 21,
+          "title": "هیجان انگیز"
+        },
+        {
+          "id": 38,
+          "title": "هندی"
+        }
+      ],
+      "country": [
+        {
+          "id": 13,
+          "title": "هند"
+        }
+      ],
+      "description": "نام پارسی:    عملیات موش\nکارگردان :    Rajkumar Periasamy\nستارگان :      Dhanush , Mammootty , Sai Pallavi\nخلاصه داستان: داستان مردی را دنبال می‌کند که 20 چوب‌ بر تامیل را که توسط پلیس در جنگلی در تیرووانامالای دستگیر شده‌اند، نجات می‌دهد."
+    },
+    {
+      "id": 36594,
+      "type": "movie",
+      "title": "Dragon Ball Z Broly Second Coming",
+      "year": 1994,
+      "duration": "48 min",
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/bd827feb43567afe59d2a67ae0aa6df5.jpg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpg/c31fccd018bbaffd8ec0d1109f42325e.jpg",
+      "imdb": 6.5,
+      "genres": [
+        {
+          "id": 2,
+          "title": "اکشن"
+        },
+        {
+          "id": 3,
+          "title": "انیمیشن + انیمه"
+        },
+        {
+          "id": 12,
+          "title": "ماجراجویی"
+        },
+        {
+          "id": 26,
+          "title": "کلاسیک"
+        },
+        {
+          "id": 37,
+          "title": "چینی ژاپنی"
+        },
+        {
+          "id": 58,
+          "title": "ژاپنی"
+        }
+      ],
+      "country": [
+        {
+          "id": 9,
+          "title": "ژاپن"
+        }
+      ],
+      "description": "نام پارسی:      رقص اژدها برولی بازگشت دوباره\nکارگردان:       Shigeyasu Yamauchi\nستارگان:       Masako Nozawa , Mayumi Tanaka , Takeshi Kusao\nخلاصه داستان: پس از گذشت هفت سال، گوهان در زمان تولد گوتن بزرگ می شود. گوکو مرد و وقتی گوتن گریه می‌کند، برولی دوباره زندگی می‌کند و جنگجویان Z باید دوباره او را متوقف کنند."
+    },
+    {
+      "id": 36593,
+      "type": "movie",
+      "title": "The Concierge at Hokkyoku Department Store",
+      "year": 2024,
+      "duration": "70 min",
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/571101e57824f3afc53d8c1596e562a0.jpg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpg/5c6678b198a97d2deadea6c8fe7f415b.jpg",
+      "imdb": 6.7,
+      "genres": [
+        {
+          "id": 3,
+          "title": "انیمیشن + انیمه"
+        },
+        {
+          "id": 12,
+          "title": "ماجراجویی"
+        },
+        {
+          "id": 20,
+          "title": "فانتزی"
+        },
+        {
+          "id": 37,
+          "title": "چینی ژاپنی"
+        },
+        {
+          "id": 58,
+          "title": "ژاپنی"
+        }
+      ],
+      "country": [
+        {
+          "id": 9,
+          "title": "ژاپن"
+        }
+      ],
+      "description": "نام پارسی:     مسئول خدمات مشتریان در فروشگاه بزرگ هوکیوکو\nکارگردان:    Yoshimi Itazu\nستارگان:   Natsumi Kawaida  , Takeo Otsuka  , Nobuo Tobita\nخلاصه داستان: یک کارآموز جوان در یک فروشگاه زنجیره‌ای منحصر به فرد کار می‌کند که همه مشتریان آن حیوانات هستند. او تمام تلاش خود را می‌کند تا هر درخواستی را، هر چقدر هم که غیرمعمول باشد، از مشتریان پشمالو و پردار خود برآورده کند."
+    },
+    {
+      "id": 36591,
+      "type": "movie",
+      "title": "As Good As Dead 2",
+      "year": 2026,
+      "duration": null,
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/6f8140c4c93d2569072a100a0a2703f8.jpg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpg/a9ba5bbfe7997cd3588f239ce66ee14b.jpg",
+      "imdb": 5.6,
+      "genres": [
+        {
+          "id": 2,
+          "title": "اکشن"
+        },
+        {
+          "id": 13,
+          "title": "کمدی"
+        }
+      ],
+      "country": [
+        {
+          "id": 1,
+          "title": "امریکا"
+        }
+      ],
+      "description": "نام پارسی:      مثل مرده ها 2\nکارگردان: Marc Clebanoff\nستارگان:      Guillermo Iván, Michael Jai White, Ronnie Gene Blevins ,Tom Berenger\nخلاصه داستان: یک مامور سابق DEA، یک رزمی‌کار متخصص، دوباره با سلطان مواد مخدر و مزدورانش که سازمانشان را متلاشی و زندانی کرده بود، روبرو می‌شود."
+    },
+    {
+      "id": 36590,
+      "type": "movie",
+      "title": "The Cat in the Hat",
+      "year": 2026,
+      "duration": "113 min",
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/446eaf20acff0e16b7280b85b901a5fb.jpg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpg/be3d71410e24746a716b6711b1e76fee.jpg",
+      "imdb": 6.5,
+      "genres": [
+        {
+          "id": 3,
+          "title": "انیمیشن + انیمه"
+        },
+        {
+          "id": 9,
+          "title": "خانوادگی"
+        },
+        {
+          "id": 12,
+          "title": "ماجراجویی"
+        },
+        {
+          "id": 13,
+          "title": "کمدی"
+        }
+      ],
+      "country": [
+        {
+          "id": 1,
+          "title": "امریکا"
+        }
+      ],
+      "description": "نام پارسی:      گربه در کلاه\nکارگردان:     Alessandro Carloni ,  Erica Rivinoja\nستارگان:      Bill Hader  , Mayabella Sage Mccrillis  , Johnny Haemmerle\nخلاصه داستان: با آن «گربه کلاه‌به‌سر»ی آشنا شوید که هنوز نمی‌شناسید؛ در ماجراجویی‌ای کاملاً جدید و حماسی که در آن شیطنت، جادو و هیاهو حرف اول را می‌زنند."
+    },
+    {
+      "id": 36589,
+      "type": "movie",
+      "title": "Meeting Marsha",
+      "year": 2026,
+      "duration": "84 min",
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/dfdd4406e380e019647ccaaf75a86613.jpg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpg/22e67562cb43f05b2de81b1a8c1cfb0e.jpg",
+      "imdb": 7,
+      "genres": [
+        {
+          "id": 13,
+          "title": "کمدی"
+        }
+      ],
+      "country": [
+        {
+          "id": 1,
+          "title": "امریکا"
+        }
+      ],
+      "description": "نام پارسی:      دیدار با مارشا\nکارگردان: McKenzie Goodwin\nستارگان:      Caro Guzmán, Elaine Hendrix ,Jamel Johnson ,Lindsay Arnold ,Lizzy McGroder\nخلاصه داستان: لیلی قصد دارد از نامزدش جردن خواستگاری کند که ناگهان مادر بیولوژیکی‌اش، مارشا دیویس، ستاره مشهور تلویزیون، از راه می‌رسد. آخر هفته‌ی ایده‌آل لیلی به هرج و مرج تبدیل می‌شود، زیرا لیلی بین عشقش و اشتیاقش برای ارتباط مادرانه دست و پنجه نرم می‌کند."
+    },
+    {
+      "id": 36588,
+      "type": "movie",
+      "title": "My Gift for Mom",
+      "year": 2026,
+      "duration": "92 min",
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/40e3bf164396440883ae6b8f15567a0b.jpg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpg/ad26d39bf13ba301cdfb9ec3d5f4d905.jpg",
+      "imdb": 7.5,
+      "genres": [
+        {
+          "id": 9,
+          "title": "خانوادگی"
+        },
+        {
+          "id": 10,
+          "title": "درام"
+        }
+      ],
+      "country": [
+        {
+          "id": 40,
+          "title": "اندونزی"
+        }
+      ],
+      "description": "نام پارسی:     هدیه‌ ای برای مامان\nکارگردان:     Amrul Ummami\nستارگان:          Luisa Adreena  , Emir Mahira  , Agla Artalidia\nخلاصه داستان: سفر «فارس» و «آرا» برای یافتن بهترین هدیه برای مادر، به‌زودی از راه می‌رسد تا دل‌هایتان را لمس کند."
+    },
+    {
+      "id": 36587,
+      "type": "movie",
+      "title": "Give Me Some Sugah",
+      "year": 2026,
+      "duration": null,
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/2f52c34b853788dd72045c5e0be46891.jpg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpg/7cd64c0e76194f7a6e4edc5cf2e3dd1e.jpg",
+      "imdb": 6.9,
+      "genres": [
+        {
+          "id": 10,
+          "title": "درام"
+        }
+      ],
+      "country": [
+        {
+          "id": 1,
+          "title": "امریکا"
+        }
+      ],
+      "description": "نام پارسی:     یه بوس شیرین\nکارگردان:         Tasha Smith\nستارگان:          Aunjanue Ellis-Taylor, Joey Bada$$ ,Russell Hornsby, Taraji P. Henson, Tasha Smith\nخلاصه داستان: صاحب یک شیرینی‌فروشی در شیکاگو با کشفی معجزه‌آسا شوکه می‌شود؛ کشفی که او را به چالش می‌کشد تا زمان‌های ازدست‌رفته را جبران کند، زخم‌های قدیمی را التیام بخشد و در دل اتفاقات غیرمنتظره، هدف تازه زندگی‌اش را بیابد و ..."
+    },
+    {
+      "id": 36586,
+      "type": "movie",
+      "title": "Derek vs Derek",
+      "year": 2026,
+      "duration": "88 min",
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/f36cb33396f694340e7c12641c038ed6.jpg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpg/8129d1e00dbb55708cc5e63d2d2cddb6.jpg",
+      "imdb": 7.4,
+      "genres": [
+        {
+          "id": 15,
+          "title": "مستند"
+        }
+      ],
+      "country": [
+        {
+          "id": 7,
+          "title": "انگلستان"
+        }
+      ],
+      "description": "نام پارسی:     درک در برابر درک\nکارگردان:    James Dawson\nستارگان:          Derek Banbury ,Derek Gow\nخلاصه داستان: داستان دو کشاورز همسایه‌ی سرسخت و مخالف را در دوون، انگلستان، هر دو به نام درک، دنبال می‌کند. یکی به کشاورزی متمرکز اعتقاد دارد در حالی که دیگری با برداشت‌های متضاد از کشاورزی، واحه‌ای برای طبیعت ایجاد می‌کند."
+    }
+  ],
+  "series": [
+    {
+      "id": 36565,
+      "type": "serie",
+      "title": "The Betrayal Knows My Name",
+      "year": 2010,
+      "duration": "1 فصل",
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/7a5116a1989026114877d5229b96b61c.jpg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpg/7674bf326fab54fd43b7d799091aace4.jpg",
+      "imdb": 6.8,
+      "genres": [
+        {
+          "id": 3,
+          "title": "انیمیشن + انیمه"
+        },
+        {
+          "id": 10,
+          "title": "درام"
+        },
+        {
+          "id": 12,
+          "title": "ماجراجویی"
+        },
+        {
+          "id": 37,
+          "title": "چینی ژاپنی"
+        },
+        {
+          "id": 58,
+          "title": "ژاپنی"
+        }
+      ],
+      "country": [
+        {
+          "id": 9,
+          "title": "ژاپن"
+        }
+      ],
+      "description": "نام پارسی سریال :   خائن نام مرا می‌داند\nستارگان : Marina Inoue , Sôichirô Hoshi , Takahiro Sakurai\nخلاصه داستان: یوکی، یتیمی که توانایی احساس کردن احساسات دیگران و انتقال درد آن‌ها به خودش را دارد، در حالی که تلاش می‌کند قدرت‌های خطرناکش را کنترل کند، به دنبال یافتن پاسخ‌هایی درباره گذشته‌اش است. در این مسیر، یک نگهبان با چشمان نقره‌ای که سوگند خورده از او محافظت کند، یاری‌اش می‌دهد."
+    },
+    {
+      "id": 36564,
+      "type": "serie",
+      "title": "Hellcats",
+      "year": 2010,
+      "duration": "1 فصل",
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/36e2294fb323a7604666414c8f6227ea.jpg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpg/88a350c9b2cd05c7de738c7ca9aac624.jpg",
+      "imdb": 6.7,
+      "genres": [
+        {
+          "id": 10,
+          "title": "درام"
+        },
+        {
+          "id": 13,
+          "title": "کمدی"
+        }
+      ],
+      "country": [
+        {
+          "id": 1,
+          "title": "امریکا"
+        }
+      ],
+      "description": "نام پارسی سریال :  گربه های جهنمی\nستارگان : Aly Michalka , Ashley Tisdale , Robbie Jones\nخلاصه داستان: دنیای وحشی تشویق های رقابتی کالج."
+    },
+    {
+      "id": 36561,
+      "type": "serie",
+      "title": "Quiz from God",
+      "year": 2026,
+      "duration": "1 فصل",
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpeg/d5d06cb99dc9e2cc2c9d74f87fe23781.jpeg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpeg/b4c9ac967683a2ce4c7517b1a0c5ac86.jpeg",
+      "imdb": 7.8,
+      "genres": [
+        {
+          "id": 14,
+          "title": "معمایی"
+        },
+        {
+          "id": 37,
+          "title": "چینی ژاپنی"
+        },
+        {
+          "id": 58,
+          "title": "ژاپنی"
+        }
+      ],
+      "country": [
+        {
+          "id": 9,
+          "title": "ژاپن"
+        }
+      ],
+      "description": "نام پارسی سریال :   آزمون الهی\nستارگان : Kamio Fuju , Iitoyo Marie\nخلاصه داستان: هاتسوشیما هاروتو، جراح نابغه‌ایه که دنیای جراحی رو رها کرده و حالا به‌عنوان پزشک قانونی، راز مرگ‌های مرموز رو کشف می‌کنه. اون با بررسی پرونده‌های عجیب و تکیه بر دانش پزشکی کم‌نظیرش، پرده از حقیقت‌هایی برمی‌داره که حتی از نگاه متخصصان هم پنهان موندن. اما هاروتو خودش هم رازهایی در دل داره؛ رازهایی درباره گذشته و سلامتی‌اش که مرگ رو به شکلی غیرمنتظره به زندگی خودش گره زدن."
+    },
+    {
+      "id": 36560,
+      "type": "serie",
+      "title": "Frisco King",
+      "year": 2026,
+      "duration": "1 فصل",
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/022d9d28a7878c47046291f908c36b72.jpg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpg/198176cf9a542558ceb2918a9fc4c4b3.jpg",
+      "imdb": 7.5,
+      "genres": [
+        {
+          "id": 7,
+          "title": "جنایی"
+        },
+        {
+          "id": 31,
+          "title": "سریال های بروز شده"
+        }
+      ],
+      "country": [
+        {
+          "id": 1,
+          "title": "امریکا"
+        }
+      ],
+      "description": "نام پارسی سریال :      فریسکو کینگ\nکارگردان :     Taylor Sheridan\nبازیگران :     Samuel L. Jackson  , Asa Germann ,  Kai Caster\nخلاصه داستان: راسل لی واشنگتن جونیور، خلافکار سابق، در زندان با دوایت دوست می‌شود. او که توسط مافیا برای کشتنش به تولسا فرستاده شده بود، در عوض الهام می‌گیرد تا امپراتوری جنایی خود را در فریسکو، تگزاس بسازد."
+    },
+    {
+      "id": 36559,
+      "type": "serie",
+      "title": "Calling All Villains",
+      "year": 2026,
+      "duration": "1 فصل",
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/fe30a6e1cc94f79c83a44526e49f79ad.jpg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpg/f4a1d4f4cc419138ddb631dc2fe13b5c.jpg",
+      "imdb": 8.1,
+      "genres": [
+        {
+          "id": 2,
+          "title": "اکشن"
+        },
+        {
+          "id": 3,
+          "title": "انیمیشن + انیمه"
+        },
+        {
+          "id": 13,
+          "title": "کمدی"
+        },
+        {
+          "id": 31,
+          "title": "سریال های بروز شده"
+        }
+      ],
+      "country": [
+        {
+          "id": 1,
+          "title": "امریکا"
+        }
+      ],
+      "description": "نام پارسی سریال :      فراخوان تمام شرورها\nکارگردان : Micah Preciado, Zachary Preciado\nبازیگران : Bree Baugh, Brendan Blaber, David Cazares, Gianni Matragrano, Michael Kovach, Nicholas Cortez, Robin Nelson, Sabrina Twyla, Zachary Preciado\nخلاصه داستان: پس از تعطیلی همیشگی شرکت رسانه‌ای PUZZLEVISION، آقای پازل (Mr. Puzzles) که رؤیای شهرت و موفقیت را در سر داشت، خود را بدون هدف می‌بیند. اما دعوت‌نامه‌ای غیرمنتظره از قدرتمندترین شرور کهکشان، مسیر زندگی او را تغییر می‌دهد. او وارد رقابتی بزرگ میان شرورهای مختلف می‌شود؛ رقابتی که برنده آن جانشین بزرگ‌ترین شرور جهان خواهد شد."
+    },
+    {
+      "id": 36558,
+      "type": "serie",
+      "title": "Hanasakeru Seishonen",
+      "year": 2009,
+      "duration": "1 فصل",
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/de35cfc581066581e92800bcf7a0c917.jpg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpg/19e9366be4ee291a6f845c94450b4ec6.jpg",
+      "imdb": 7.2,
+      "genres": [
+        {
+          "id": 3,
+          "title": "انیمیشن + انیمه"
+        },
+        {
+          "id": 4,
+          "title": "عاشقانه"
+        },
+        {
+          "id": 10,
+          "title": "درام"
+        },
+        {
+          "id": 37,
+          "title": "چینی ژاپنی"
+        },
+        {
+          "id": 58,
+          "title": "ژاپنی"
+        }
+      ],
+      "country": [
+        {
+          "id": 9,
+          "title": "ژاپن"
+        }
+      ],
+      "description": "نام پارسی سریال :   هاناساکرو سیشونن\nستارگان : Daisuke Ono , Jun Fukuyama , Toshiyuki Morikawa\nخلاصه داستان: کاجیکا بورن‌ورث، تنها دختر هری بورن‌ورث، سرمایه‌دار محترم و بانفوذی ست که قدرت دگرگون کردن دنیا را در دست دارد. زمانی که کاجیکا دو ساله بود عده‌ای قصد ربودن او را داشتند که با مقاومت مادرش روبرو شدند. مادر کاجیکا در آن حادثه جان سپرد و هری برای محافظت از تنها فرزندش او را به جزیره‌ای دورافتاده فرستاد تا در آرامش و امنیت بزرگ شود. تنها دوست کاجیکا در آن جزیره، پلنگی نقره‌ای به نام مصطفی و پسری چینی به نام لی رن بود که سالی دو سه بار به دیدارش می‌آمد. کاجیکا"
+    },
+    {
+      "id": 36557,
+      "type": "serie",
+      "title": "A Certain Scientific Railgun",
+      "year": 2009,
+      "duration": "3 فصل",
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/4f7cdb767a2a0e41dc41668d32db3fa1.jpg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpg/ce011741b4d1c46bbe795ddaea90c70a.jpg",
+      "imdb": 7.4,
+      "genres": [
+        {
+          "id": 2,
+          "title": "اکشن"
+        },
+        {
+          "id": 3,
+          "title": "انیمیشن + انیمه"
+        },
+        {
+          "id": 13,
+          "title": "کمدی"
+        },
+        {
+          "id": 37,
+          "title": "چینی ژاپنی"
+        },
+        {
+          "id": 58,
+          "title": "ژاپنی"
+        }
+      ],
+      "country": [
+        {
+          "id": 9,
+          "title": "ژاپن"
+        }
+      ],
+      "description": "نام پارسی سریال :   دختری با قدرت علمیِ ریل‌گان\nستارگان : Aki Toyosaki , Rina Sato , Satomi Arai\nخلاصه داستان: «میکوتو میساکا و دوستانش برای جشنوارهٔ دایهاسی، یک رقابت ورزشی هفت‌روزه بین مدارس مختلف اِسپِر، آماده می‌شوند؛ رقابتی که البته مدرسهٔ راهنمایی توکیوادای را هم شامل می‌شود.»"
+    },
+    {
+      "id": 36556,
+      "type": "serie",
+      "title": "07-Ghost",
+      "year": 2009,
+      "duration": "1 فصل",
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/a60ee4d523a58e5f9b64f3cc0f96ed07.jpg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpg/6165d84885acd291c37f95eed7dca47f.jpg",
+      "imdb": 6.8,
+      "genres": [
+        {
+          "id": 3,
+          "title": "انیمیشن + انیمه"
+        },
+        {
+          "id": 10,
+          "title": "درام"
+        },
+        {
+          "id": 19,
+          "title": "علمی تخیلی"
+        },
+        {
+          "id": 20,
+          "title": "فانتزی"
+        },
+        {
+          "id": 31,
+          "title": "سریال های بروز شده"
+        },
+        {
+          "id": 37,
+          "title": "چینی ژاپنی"
+        },
+        {
+          "id": 58,
+          "title": "ژاپنی"
+        }
+      ],
+      "country": [
+        {
+          "id": 9,
+          "title": "ژاپن"
+        }
+      ],
+      "description": "نام پارسی سریال :   07 - روح\nستارگان : Jun'ichi Suwabe , Show Hayami , Susumu Chiba\nخلاصه داستان: بیش از هزار سال، دو کشور بزرگ قدرت را در جهان تقسیم کرده بودند. یکی، امپراتوری بارسبورگ، تحت حفاظت چشم رافائل بود و دیگری، پادشاهی لاگز، تحت حفاظت چشم میکائیل. تا اینکه جنگی خونین میان آن‌ها پادشاهی لاگز را نابود کرد... ده سال بعد، جوانی فراموشکار به نام تِیتو و دوست صمیمی‌اش میکاگه در آکادمی نظامی امپراتوری بارسبورگ تحصیل می‌کنند و رؤیای افسر شدن را در سر دارند. تِیتو با کابوس‌های آشفته‌ای از قلعه لاگز درست پیش از سقوطش دست‌وپنج نرم می‌کند...."
+    },
+    {
+      "id": 36555,
+      "type": "serie",
+      "title": "The Witch Farm",
+      "year": 2026,
+      "duration": "1 فصل",
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/6b38a234005de31ea7b3441bca13c951.jpg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpg/b88650ec0f82dedf265e3dc8c20f9be1.jpg",
+      "imdb": 6.5,
+      "genres": [
+        {
+          "id": 1,
+          "title": "ترسناک"
+        },
+        {
+          "id": 10,
+          "title": "درام"
+        },
+        {
+          "id": 14,
+          "title": "معمایی"
+        },
+        {
+          "id": 21,
+          "title": "هیجان انگیز"
+        }
+      ],
+      "country": [
+        {
+          "id": 7,
+          "title": "انگلستان"
+        }
+      ],
+      "description": "نام پارسی سریال :      مزرعه جادوگر\nکارگردان:   Danny Robins\nستارگان : Gabrielle Creevy  , Michael Socha  , Lewin Lloyd\nخلاصه داستان: داستان بیل و لیز ریچ را دنبال می‌کند که در سال 1989 برای شروعی تازه به مزرعه‌ای دورافتاده در ولز نقل مکان می‌کنند؛ اما پس از آنکه لیز در جریان زایمانی دشوار، پیکری شبح‌مانند می‌بیند، آن‌ها با حوادث ماوراءالطبیعه‌ای روبه‌رو می‌شوند که روزبه‌روز شدت می‌گیرند."
+    }
+  ],
+  "editor": [
+    {
+      "id": 23981,
+      "type": "movie",
+      "title": "Dune Part Two",
+      "year": 2024,
+      "duration": "166 min",
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/1ab9034c5faeb3016da1cd1efcdd11af.jpg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpg/86a042f6e7c241cf9779d88b24fd7a18.jpg",
+      "imdb": 8.8,
+      "genres": [
+        {
+          "id": 2,
+          "title": "اکشن"
+        },
+        {
+          "id": 10,
+          "title": "درام"
+        },
+        {
+          "id": 12,
+          "title": "ماجراجویی"
+        },
+        {
+          "id": 16,
+          "title": "تازه های باحال"
+        },
+        {
+          "id": 18,
+          "title": "محبوب ترین ها"
+        },
+        {
+          "id": 19,
+          "title": "علمی تخیلی"
+        },
+        {
+          "id": 22,
+          "title": "پیشنهاد سردبیر"
+        },
+        {
+          "id": 25,
+          "title": "بیشترین دانلود ها"
+        },
+        {
+          "id": 40,
+          "title": "آخر الزمانی"
+        }
+      ],
+      "country": [
+        {
+          "id": 1,
+          "title": "امریکا"
+        }
+      ],
+      "description": "نام فارسی: تل‌ماسه، قسمت دوم\nکارگردان: Denis Villeneuve\nستارگان: Rebecca Ferguson - Timothée Chalamet - Dave Bautista - Javier Bardem - Josh Brolin\nخلاصه داستان: پل برای انتقام از دشمنان خانواده‌اش با چانی و فرمن‌ها همراه می‌شود. حالا باید میان عشق و سرنوشتی که برایش نوشته‌اند انتخاب کند."
+    },
+    {
+      "id": 14853,
+      "type": "movie",
+      "title": "The Batman",
+      "year": 2022,
+      "duration": "176 min",
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/c96699890aa71c4357b64ad37851a798.jpg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpg/51d2fc15bf2829a1b57ee973d824c976.jpg",
+      "imdb": 8.3,
+      "genres": [
+        {
+          "id": 2,
+          "title": "اکشن"
+        },
+        {
+          "id": 7,
+          "title": "جنایی"
+        },
+        {
+          "id": 10,
+          "title": "درام"
+        },
+        {
+          "id": 14,
+          "title": "معمایی"
+        },
+        {
+          "id": 16,
+          "title": "تازه های باحال"
+        },
+        {
+          "id": 18,
+          "title": "محبوب ترین ها"
+        },
+        {
+          "id": 19,
+          "title": "علمی تخیلی"
+        },
+        {
+          "id": 20,
+          "title": "فانتزی"
+        },
+        {
+          "id": 21,
+          "title": "هیجان انگیز"
+        },
+        {
+          "id": 22,
+          "title": "پیشنهاد سردبیر"
+        },
+        {
+          "id": 25,
+          "title": "بیشترین دانلود ها"
+        },
+        {
+          "id": 32,
+          "title": "250 برتر تاریخ"
+        },
+        {
+          "id": 53,
+          "title": "اسکار 2023"
+        }
+      ],
+      "country": [
+        {
+          "id": 1,
+          "title": "امریکا"
+        }
+      ],
+      "description": "نام فارسی: بتمن\nکارگردان : Matt Reeves\nستارگان : robert pattinson,zoë kravitz,jeffrey wright\nخلاصه داستان: در شب‌های بارانی گاتهام، رد یک قاتل زنجیره‌ای بتمن را به حلقه‌ای از فساد و رازهای گذشتهٔ خانواده‌اش می‌رساند."
+    },
+    {
+      "id": 2709,
+      "type": "movie",
+      "title": "Interstellar",
+      "year": 2014,
+      "duration": "100",
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/2709.jpg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpg/2709.jpg",
+      "imdb": 8.3,
+      "genres": [
+        {
+          "id": 10,
+          "title": "درام"
+        },
+        {
+          "id": 18,
+          "title": "محبوب ترین ها"
+        },
+        {
+          "id": 19,
+          "title": "علمی تخیلی"
+        },
+        {
+          "id": 22,
+          "title": "پیشنهاد سردبیر"
+        },
+        {
+          "id": 25,
+          "title": "بیشترین دانلود ها"
+        },
+        {
+          "id": 32,
+          "title": "250 برتر تاریخ"
+        }
+      ],
+      "country": [
+        {
+          "id": 1,
+          "title": "امریکا"
+        }
+      ],
+      "description": "نام فارسی: میان‌ستاره‌ای\n\nخلاصه داستان: زمین دیگر خانهٔ امنی نیست. کوپر در جست‌وجوی جهانی تازه برای بشر، سفری را آغاز می‌کند که زمان را در برابر عشق به دخترش قرار می‌دهد."
+    },
+    {
+      "id": 25961,
+      "type": "movie",
+      "title": "The Wild Robot",
+      "year": 2024,
+      "duration": "101 min",
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/6970516cbc4e33ead40f834b071f1f07.jpg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpg/c1cbac61523ea1cab1592dc7a3029027.jpg",
+      "imdb": 8.2,
+      "genres": [
+        {
+          "id": 3,
+          "title": "انیمیشن + انیمه"
+        },
+        {
+          "id": 16,
+          "title": "تازه های باحال"
+        },
+        {
+          "id": 18,
+          "title": "محبوب ترین ها"
+        },
+        {
+          "id": 19,
+          "title": "علمی تخیلی"
+        },
+        {
+          "id": 22,
+          "title": "پیشنهاد سردبیر"
+        },
+        {
+          "id": 25,
+          "title": "بیشترین دانلود ها"
+        },
+        {
+          "id": 56,
+          "title": "اسکار 2025"
+        }
+      ],
+      "country": [
+        {
+          "id": 1,
+          "title": "امریکا"
+        }
+      ],
+      "description": "نام فارسی: ربات وحشی\nکارگردان:   Chris Sanders\nخلاصه داستان: رباتی به نام رُز در جزیره‌ای دورافتاده یاد می‌گیرد با حیوانات کنار بیاید و برای یک جوجه‌غاز کوچک مادر باشد."
+    },
+    {
+      "id": 2696,
+      "type": "movie",
+      "title": "Blade Runner",
+      "year": 2017,
+      "duration": "100",
+      "image": "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/2696.jpg",
+      "cover": "https://server-hi-speed-iran.info/uploads/cache/cover_thumb/uploads/jpg/2696.jpg",
+      "imdb": 8,
+      "genres": [
+        {
+          "id": 10,
+          "title": "درام"
+        },
+        {
+          "id": 14,
+          "title": "معمایی"
+        },
+        {
+          "id": 18,
+          "title": "محبوب ترین ها"
+        },
+        {
+          "id": 19,
+          "title": "علمی تخیلی"
+        },
+        {
+          "id": 22,
+          "title": "پیشنهاد سردبیر"
+        },
+        {
+          "id": 25,
+          "title": "بیشترین دانلود ها"
+        }
+      ],
+      "country": [
+        {
+          "id": 1,
+          "title": "امریکا"
+        }
+      ],
+      "description": "نام فارسی: بلید رانر ۲۰۴۹\nکارگردان :Denis Villeneuve\nستارگان :Ana de Armas ،Ryan Gosling\nخلاصه داستان: مأمور کی در لس‌آنجلس آینده به رازی برمی‌خورد که می‌تواند نظم جهان را به هم بزند. تنها سرنخ او مردی است که سال‌ها پیش ناپدید شد."
+    }
+  ],
+  "poster": {
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/ac47d6d35909df09f1f3af256de780bf.jpg": "/images/36602.webp",
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/14373351940ee823839710e88370b264.jpg": "/images/36601.webp",
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/f4b2d510608ac9eee3978c8798381bfc.jpg": "/images/36599.webp",
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/53dbfc5cc759c543a2af3d3285a4c92c.jpg": "/images/36596.webp",
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/63dd0ebe6bc3730cc9d0602b3300db66.jpg": "/images/36595.webp",
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/bd827feb43567afe59d2a67ae0aa6df5.jpg": "/images/36594.webp",
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/571101e57824f3afc53d8c1596e562a0.jpg": "/images/36593.webp",
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/6f8140c4c93d2569072a100a0a2703f8.jpg": "/images/36591.webp",
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/446eaf20acff0e16b7280b85b901a5fb.jpg": "/images/36590.webp",
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/dfdd4406e380e019647ccaaf75a86613.jpg": "/images/36589.webp",
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/40e3bf164396440883ae6b8f15567a0b.jpg": "/images/36588.webp",
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/2f52c34b853788dd72045c5e0be46891.jpg": "/images/36587.webp",
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/f36cb33396f694340e7c12641c038ed6.jpg": "/images/36586.webp",
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/7a5116a1989026114877d5229b96b61c.jpg": "/images/36565.webp",
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/36e2294fb323a7604666414c8f6227ea.jpg": "/images/36564.webp",
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpeg/d5d06cb99dc9e2cc2c9d74f87fe23781.jpeg": "/images/36561.webp",
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/022d9d28a7878c47046291f908c36b72.jpg": "/images/36560.webp",
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/fe30a6e1cc94f79c83a44526e49f79ad.jpg": "/images/36559.webp",
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/de35cfc581066581e92800bcf7a0c917.jpg": "/images/36558.webp",
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/4f7cdb767a2a0e41dc41668d32db3fa1.jpg": "/images/36557.webp",
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/a60ee4d523a58e5f9b64f3cc0f96ed07.jpg": "/images/36556.webp",
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/6b38a234005de31ea7b3441bca13c951.jpg": "/images/36555.webp",
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/1ab9034c5faeb3016da1cd1efcdd11af.jpg": "/images/23981.webp",
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/c96699890aa71c4357b64ad37851a798.jpg": "/images/14853.webp",
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/2709.jpg": "/images/2709.webp",
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/6970516cbc4e33ead40f834b071f1f07.jpg": "/images/25961.webp",
+    "https://server-hi-speed-iran.info/uploads/cache/poster_thumb/uploads/jpg/2696.jpg": "/images/2696.webp"
+  }
+}
