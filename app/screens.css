@@ -1667,3 +1667,107 @@ dialog::backdrop {
     width: min(620px, 100%);
   }
 }
+.notFoundCollage {
+  position: absolute;
+  inset: -6%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  transform: rotate(-4deg) scale(1.12);
+  opacity: 0.55;
+  animation: notFoundDrift 26s ease-in-out infinite alternate;
+}
+.notFoundCollage img {
+  width: 100%;
+  height: 100%;
+  min-height: 34vh;
+  object-fit: cover;
+  border-radius: 18px;
+}
+@keyframes notFoundDrift {
+  from {
+    transform: rotate(-4deg) scale(1.12) translateY(-1.5%);
+  }
+  to {
+    transform: rotate(-4deg) scale(1.18) translateY(1.5%);
+  }
+}
+.notFoundShade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 50% 42%,
+      rgba(250, 16, 49, 0.28),
+      transparent 52%
+    ),
+    linear-gradient(180deg, rgba(5, 5, 8, 0.55), rgba(5, 5, 8, 0.88) 78%);
+}
+.notFoundCard {
+  animation: notFoundFloat 5s ease-in-out infinite;
+}
+@keyframes notFoundFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+.notFoundCode {
+  position: relative;
+  text-shadow: 0 0 44px rgba(250, 16, 49, 0.55);
+}
+.notFoundCode::before,
+.notFoundCode::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.notFoundCode::before {
+  color: #22d3ee;
+  transform: translate(3px, 0);
+  clip-path: inset(12% 0 46% 0);
+  animation: notFoundGlitch 2.8s steps(2, end) infinite;
+}
+.notFoundCode::after {
+  color: #fa1031;
+  transform: translate(-3px, 0);
+  clip-path: inset(56% 0 8% 0);
+  animation: notFoundGlitch 2.2s steps(2, end) infinite reverse;
+}
+@keyframes notFoundGlitch {
+  0%,
+  86%,
+  100% {
+    opacity: 0;
+  }
+  88%,
+  94% {
+    opacity: 0.6;
+  }
+}
+.notFoundBrand {
+  margin: 22px 0 0;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  opacity: 0.55;
+}
+@media (max-width: 640px) {
+  .notFoundCollage {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .notFoundCollage,
+  .notFoundCard,
+  .notFoundCode::before,
+  .notFoundCode::after {
+    animation: none;
+  }
+}
