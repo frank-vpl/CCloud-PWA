@@ -286,6 +286,7 @@ export default function CCloud() {
       .catch(() => setAuth("out"));
   }, []);
 
+  const favPending = useRef(0);
   useEffect(() => {
     if (auth !== "in" || !ready) return;
     // The bot API is the single source of truth: favorites and history on the
@@ -324,7 +325,10 @@ export default function CCloud() {
               .sort((a: { at: number }, b: { at: number }) => b.at - a.at)
               .slice(0, 80);
           }
-          const saved = favorites?.films ? favorites.films : old.saved;
+          const saved =
+            favorites?.films && Date.now() - favPending.current > 4000
+              ? favorites.films
+              : old.saved;
           return { ...old, recent, saved };
         });
       } catch {
@@ -472,6 +476,7 @@ export default function CCloud() {
       return;
     }
     const remove = liked(film);
+    favPending.current = Date.now();
     if (!remove && isMovie(film) && !film.sources.length) resolveSave(film);
     setData((old) => ({
       ...old,
@@ -488,16 +493,27 @@ export default function CCloud() {
       }),
     })
       .then((r) => r.json())
-      .then((d) => {
+      .then(async (d) => {
         if (d?.full) {
           setData((old) => ({
             ...old,
             saved: old.saved.filter((f) => key(f) !== key(film)),
           }));
           say("ظرفیت علاقه‌مندی‌های ربات پر است؛ در ربات ظرفیت را افزایش بده.");
+          favPending.current = 0;
+          return;
         }
+        // Confirm against the bot right away so the favorites page and the
+        // bot always show the same list.
+        const fresh = await fetch("/api/favorites", { cache: "no-store" })
+          .then((r) => (r.ok ? r.json() : null))
+          .catch(() => null);
+        if (fresh?.films) setData((old) => ({ ...old, saved: fresh.films }));
+        favPending.current = 0;
       })
-      .catch(() => {});
+      .catch(() => {
+        favPending.current = 0;
+      });
     say(remove ? "از فهرست من حذف شد" : "به فهرست من اضافه شد");
   }
   async function copy(value: string) {
