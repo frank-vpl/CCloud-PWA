@@ -490,6 +490,7 @@ export default function CCloud() {
       body: JSON.stringify({
         film: film.botKey || (film.type === "movie" ? "m" : "s") + film.id,
         add: !remove,
+        title: film.title,
       }),
     })
       .then((r) => r.json())

@@ -93,7 +93,12 @@ export async function POST(req: Request) {
   );
   if (!match)
     return Response.json({ error: "login" }, { status: 401, headers });
-  let payload: { film?: string; add?: boolean; clear?: boolean } = {};
+  let payload: {
+    film?: string;
+    add?: boolean;
+    clear?: boolean;
+    title?: string;
+  } = {};
   try {
     payload = await req.json();
   } catch {
@@ -110,6 +115,7 @@ export async function POST(req: Request) {
         film: payload.film,
         add: !!payload.add,
         clear: !!payload.clear,
+        title: payload.title,
       }),
       cache: "no-store",
       signal: AbortSignal.timeout(8000),
