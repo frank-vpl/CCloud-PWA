@@ -571,3 +571,60 @@ export function playerInstalls(platform: Platform): PlayerInstall[] {
     ? desktop.filter((p) => p.note.includes("ویندوز"))
     : desktop;
 }
+export function downloadManagers(value: string, platform: Platform): Player[] {
+  const url = webURL(value);
+  if (!url) return [];
+  const u = new URL(url);
+  const intent = (pkg: string, store: string) =>
+    "intent://" +
+    u.host +
+    u.pathname +
+    u.search +
+    "#Intent;scheme=" +
+    u.protocol.slice(0, -1) +
+    ";package=" +
+    pkg +
+    ";action=android.intent.action.VIEW;S.browser_fallback_url=" +
+    encodeURIComponent(store) +
+    ";end";
+  if (platform === "android")
+    return [
+      {
+        name: "1DM",
+        url: intent(
+          "idm.internet.download.manager",
+          "https://play.google.com/store/apps/details?id=idm.internet.download.manager",
+        ),
+      },
+      {
+        name: "ADM",
+        url: intent(
+          "com.dv.adm",
+          "https://play.google.com/store/apps/details?id=com.dv.adm",
+        ),
+      },
+      {
+        name: "FDM",
+        url: intent(
+          "org.freedownloadmanager.fdm",
+          "https://play.google.com/store/apps/details?id=org.freedownloadmanager.fdm",
+        ),
+      },
+      {
+        name: "VLC",
+        url: intent("org.videolan.vlc", vlcInstall.android),
+      },
+    ];
+  if (platform === "ios")
+    return [
+      { name: "VLC", url: vlcURL(url, "download", "ios") },
+      { name: "Documents", url: "rdocuments://" + url },
+      { name: "iDownloader", url: "idownloader://" + url },
+    ];
+  return [
+    { name: "IDM", url: "idm://" + url },
+    { name: "FDM", url: "fdm://" + url },
+    { name: "Motrix", url: "motrix://" + url },
+    { name: "JDownloader", url: "jdownloader://" + url },
+  ];
+}

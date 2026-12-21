@@ -34,6 +34,7 @@ import {
   type Action,
   players,
   playerInstalls,
+  downloadManagers,
 } from "../lib/model";
 import { useCatalog } from "../lib/client";
 import {
@@ -121,6 +122,7 @@ function Choices({
   const teasers = sources.filter(trailer);
   const selected = preferred(normal, prefs.quality);
   const [picked, setPicked] = useState("");
+  const [downloading, setDownloading] = useState<Source | null>(null);
   const open = async (
     e: React.MouseEvent,
     action: Action,
@@ -180,17 +182,14 @@ function Choices({
           </a>
           <Copy text={s.url} />
           {direct(s) && (
-            <a
+            <button
               className="iconbutton quiet"
-              aria-label={platform === "ios" ? "دانلود در VLC" : "دانلود فایل"}
-              title={platform === "ios" ? "دانلود در VLC" : "دانلود فایل"}
-              href={vlcURL(s.url, "download", platform)}
-              onClick={(e) =>
-                open(e, "download", s, vlcURL(s.url, "download", platform))
-              }
+              aria-label="دانلود"
+              title="دانلود"
+              onClick={() => setDownloading(s)}
             >
               <Download size={20} />
-            </a>
+            </button>
           )}
         </div>
         {isPicked && (
@@ -236,6 +235,57 @@ function Choices({
       )}
       {!sources.length && (
         <p className="muted">هنوز لینکی برای این عنوان منتشر نشده است.</p>
+      )}
+      {downloading && (
+        <div
+          className="confirmBackdrop"
+          role="presentation"
+          onClick={() => setDownloading(null)}
+        >
+          <div
+            className="confirmCard"
+            role="dialog"
+            aria-modal="true"
+            aria-label="دانلود"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="confirmIcon" aria-hidden="true">
+              ⬇️
+            </div>
+            <h3>از کجا دانلود می‌کنی؟</h3>
+            <div className="playerInstallList">
+              <a
+                href={downloading.url}
+                onClick={(e) => {
+                  setDownloading(null);
+                  open(e, "download", downloading, downloading.url);
+                }}
+              >
+                <b>دانلود در مرورگر</b>
+              </a>
+              {downloadManagers(downloading.url, platform).map((m) => (
+                <a
+                  key={m.name}
+                  href={m.url}
+                  onClick={(e) => {
+                    setDownloading(null);
+                    open(e, "download", downloading, m.url);
+                  }}
+                >
+                  <b>دانلود با {m.name}</b>
+                </a>
+              ))}
+            </div>
+            <div className="confirmActions">
+              <button
+                className="confirmStay"
+                onClick={() => setDownloading(null)}
+              >
+                برگرد
+              </button>
+            </div>
+          </div>
+        </div>
       )}
       <VLCHelp />
     </div>
