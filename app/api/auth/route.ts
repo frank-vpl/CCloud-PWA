@@ -1,8 +1,8 @@
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 // Login with the one-time code from the Telegram bot (@CCloudTV_bot).
-// The bot verifies the code and keeps the session; the cookie lives 30 days.
-const BOT = (process.env.CCLOUD_BOT_URL || "http://127.0.0.1:48081") + "";
+// The bot verifies the code and keeps the session; the cookie lives 90 days.
+const BOT = "http://127.0.0.1:48081";
 const COOKIE = "__Host-ccpwa";
 const headers = {
   "Cache-Control": "private, no-store",
@@ -66,7 +66,7 @@ export async function POST(req: Request) {
             "=" +
             data.sid +
             "; Path=/; Max-Age=" +
-            30 * 86400 +
+            90 * 86400 +
             "; HttpOnly; Secure; SameSite=Lax",
         },
       },
