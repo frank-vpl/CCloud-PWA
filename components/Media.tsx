@@ -127,6 +127,12 @@ function Choices({
   const [picked, setPicked] = useState("");
   const [downloading, setDownloading] = useState<Source | null>(null);
   const [playing, setPlaying] = useState("");
+  const [need, setNeed] = useState("");
+  const tryApp = (name: string) => {
+    setTimeout(() => {
+      if (!document.hidden) setNeed(name);
+    }, 1800);
+  };
   const open = async (
     e: React.MouseEvent,
     action: Action,
@@ -216,9 +222,10 @@ function Choices({
               <>
                 <a
                   href={vlcURL(s.url, "stream", platform)}
-                  onClick={(e) =>
-                    open(e, "stream", s, vlcURL(s.url, "stream", platform))
-                  }
+                  onClick={(e) => {
+                    tryApp("VLC");
+                    open(e, "stream", s, vlcURL(s.url, "stream", platform));
+                  }}
                   aria-label="پخش در VLC"
                 >
                   ▶ VLC
@@ -227,7 +234,10 @@ function Choices({
                   <a
                     key={p.name}
                     href={p.url}
-                    onClick={(e) => open(e, "stream", s, p.url)}
+                    onClick={(e) => {
+                      tryApp(p.name);
+                      open(e, "stream", s, p.url);
+                    }}
                     aria-label={"پخش در " + p.name}
                   >
                     ▶ {p.name}
@@ -313,6 +323,7 @@ function Choices({
                   href={m.url}
                   onClick={(e) => {
                     setDownloading(null);
+                    tryApp(m.name);
                     open(e, "download", downloading, m.url);
                   }}
                 >
@@ -325,6 +336,38 @@ function Choices({
                 className="confirmStay"
                 onClick={() => setDownloading(null)}
               >
+                برگرد
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {need && (
+        <div
+          className="confirmBackdrop"
+          role="presentation"
+          onClick={() => setNeed("")}
+        >
+          <div
+            className="confirmCard"
+            role="dialog"
+            aria-modal="true"
+            aria-label={"نصب " + need}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="confirmIcon" aria-hidden="true">
+              📥
+            </div>
+            <h3>{need} روی گوشی‌ات نصب نیست</h3>
+            <p>از یکی از این راه‌ها نصبش کن:</p>
+            <PlayerInstallList
+              players={[
+                ...playerInstalls(platform),
+                ...downloadManagerInstalls(platform),
+              ].filter((x) => x.name === need)}
+            />
+            <div className="confirmActions">
+              <button className="confirmStay" onClick={() => setNeed("")}>
                 برگرد
               </button>
             </div>
