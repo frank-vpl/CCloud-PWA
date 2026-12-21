@@ -165,8 +165,9 @@ export function webURL(input: unknown): string {
     return "";
   }
 }
-export type Platform = "ios" | "android" | "windows" | "desktop";
+export type Platform = "ios" | "android" | "windows" | "desktop" | "tv";
 export function platformOf(ua: string, touch = false): Platform {
+  if (/web0s|webos|tizen|smart-?tv|hbbtv|netcast/i.test(ua)) return "tv";
   if (/android/i.test(ua)) return "android";
   if (/iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && touch))
     return "ios";
@@ -178,6 +179,7 @@ export const vlcInstall: Record<Platform, string> = {
   android: "https://play.google.com/store/apps/details?id=org.videolan.vlc",
   windows: "https://www.videolan.org/vlc/",
   desktop: "https://www.videolan.org/vlc/",
+  tv: "https://www.videolan.org/vlc/",
 };
 export function vlcURL(
   value: string,

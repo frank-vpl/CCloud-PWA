@@ -490,7 +490,9 @@ export function Settings() {
         ? "اندروید"
         : platform === "windows"
           ? "ویندوز"
-          : "دسکتاپ";
+          : platform === "tv"
+            ? "تلویزیون"
+            : "دسکتاپ";
   const change = (x: Partial<Prefs>) => setPrefs((old) => ({ ...old, ...x }));
   return (
     <div className="settings">

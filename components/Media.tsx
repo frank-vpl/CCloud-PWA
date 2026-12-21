@@ -126,12 +126,14 @@ function Choices({
   const selected = preferred(normal, prefs.quality);
   const [picked, setPicked] = useState("");
   const [downloading, setDownloading] = useState<Source | null>(null);
+  const [playing, setPlaying] = useState("");
   const open = async (
     e: React.MouseEvent,
     action: Action,
     s: Source,
     href: string,
     newTab = false,
+    stay = false,
   ) => {
     if (!selection || trailer(s)) return;
     e.preventDefault();
@@ -155,8 +157,10 @@ function Choices({
       /* If the bot is unreachable, do not block playback. */
     }
     record(action, selection, label || "", s);
+    if (stay) return true;
     if (newTab) window.open(href, "_blank", "noopener,noreferrer");
     else window.location.href = href;
+    return true;
   };
   function row(s: Source, i: number) {
     const best = s === selected || (!normal.length && i === 0);
@@ -186,7 +190,7 @@ function Choices({
             </span>
           </a>
           <Copy text={s.url} />
-          {direct(s) && (
+          {direct(s) && platform !== "tv" && (
             <button
               className="iconbutton quiet"
               aria-label="دانلود"
@@ -199,25 +203,37 @@ function Choices({
         </div>
         {isPicked && (
           <div className="playerChips">
-            <a
-              href={vlcURL(s.url, "stream", platform)}
-              onClick={(e) =>
-                open(e, "stream", s, vlcURL(s.url, "stream", platform))
-              }
-              aria-label="پخش در VLC"
+            <button
+              onClick={async (e) => {
+                if (await open(e, "stream", s, s.url, false, true))
+                  setPlaying(s.url);
+              }}
             >
-              ▶ VLC
-            </a>
-            {players(s.url, platform).map((p) => (
-              <a
-                key={p.name}
-                href={p.url}
-                onClick={(e) => open(e, "stream", s, p.url)}
-                aria-label={"پخش در " + p.name}
-              >
-                ▶ {p.name}
-              </a>
-            ))}
+              ▶ پخش داخل مرورگر
+            </button>
+            {platform !== "tv" && (
+              <>
+                <a
+                  href={vlcURL(s.url, "stream", platform)}
+                  onClick={(e) =>
+                    open(e, "stream", s, vlcURL(s.url, "stream", platform))
+                  }
+                  aria-label="پخش در VLC"
+                >
+                  ▶ VLC
+                </a>
+                {players(s.url, platform).map((p) => (
+                  <a
+                    key={p.name}
+                    href={p.url}
+                    onClick={(e) => open(e, "stream", s, p.url)}
+                    aria-label={"پخش در " + p.name}
+                  >
+                    ▶ {p.name}
+                  </a>
+                ))}
+              </>
+            )}
           </div>
         )}
       </div>
@@ -240,6 +256,20 @@ function Choices({
       )}
       {!sources.length && (
         <p className="muted">هنوز لینکی برای این عنوان منتشر نشده است.</p>
+      )}
+      {playing && (
+        <div
+          className="videoBackdrop"
+          role="presentation"
+          onClick={() => setPlaying("")}
+        >
+          <div className="videoCard" onClick={(e) => e.stopPropagation()}>
+            <video src={playing} controls autoPlay playsInline />
+            <button className="confirmStay" onClick={() => setPlaying("")}>
+              بستن
+            </button>
+          </div>
+        </div>
       )}
       {downloading && (
         <div
