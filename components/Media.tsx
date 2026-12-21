@@ -342,9 +342,7 @@ function Direct() {
         </p>
       )}
       {url ? (
-        <Choices
-          sources={[{ id: 0, url, type: "", quality: "باز کردن در VLC" }]}
-        />
+        <Choices sources={[{ id: 0, url, type: "", quality: "پخش در پلیر" }]} />
       ) : (
         <VLCHelp />
       )}
@@ -401,7 +399,7 @@ function Install({ close }: { close: () => void }) {
 export function Overlay({ layer, close }: { layer: Layer; close: () => void }) {
   if (layer.type === "direct")
     return (
-      <Sheet title="پخش مستقیم در VLC" close={close}>
+      <Sheet title="پخش مستقیم در پلیر" close={close}>
         <Direct />
       </Sheet>
     );
