@@ -76,7 +76,7 @@ test("Mixed-language search and pagination keys", () => {
     { ...fixture, id: 22, type: "tv" },
   ];
   const items = parsePage("search", { posters: rows }).films;
-  assert.deepEqual(items.map(key), ["movie:12", "series:13"]);
+  assert.deepEqual(items.map(key), ["m:12", "s:13"]);
   assert.equal(unique([...items, ...items], key).length, 2);
   assert.equal(parsePage("movies", []).more, false);
   assert.throws(() => parsePage("series", [null, 1]));

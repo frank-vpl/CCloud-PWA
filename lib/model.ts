@@ -321,3 +321,67 @@ export function parsePage(view: string, data: unknown): Page {
   }
   return page;
 }
+export type Player = { name: string; url: string };
+export function players(value: string, platform: Platform): Player[] {
+  const url = webURL(value);
+  if (!url) return [];
+  const u = new URL(url);
+  const intent = (pkg: string, store: string) =>
+    "intent://" +
+    u.host +
+    u.pathname +
+    u.search +
+    "#Intent;scheme=" +
+    u.protocol.slice(0, -1) +
+    ";package=" +
+    pkg +
+    ";type=video/*;S.browser_fallback_url=" +
+    encodeURIComponent(store) +
+    ";end";
+  if (platform === "android")
+    return [
+      {
+        name: "MX Player",
+        url: intent(
+          "com.mxtech.videoplayer.ad",
+          "https://play.google.com/store/apps/details?id=com.mxtech.videoplayer.ad",
+        ),
+      },
+      {
+        name: "KMPlayer",
+        url: intent(
+          "com.kmplayer",
+          "https://play.google.com/store/apps/details?id=com.kmplayer",
+        ),
+      },
+      {
+        name: "BSPlayer",
+        url: intent(
+          "com.bsplayer.bspandroid.free",
+          "https://play.google.com/store/apps/details?id=com.bsplayer.bspandroid.free",
+        ),
+      },
+      {
+        name: "Just Player",
+        url: intent(
+          "com.brouken.player",
+          "https://play.google.com/store/apps/details?id=com.brouken.player",
+        ),
+      },
+    ];
+  if (platform === "ios")
+    return [
+      {
+        name: "Infuse",
+        url: "infuse://x-callback-url/play?url=" + encodeURIComponent(url),
+      },
+      { name: "nPlayer", url: "nplayer-" + url },
+      { name: "Outplayer", url: "outplayer://" + url },
+      {
+        name: "PlayerXtreme",
+        url:
+          "playerxtreme://x-callback-url/play?url=" + encodeURIComponent(url),
+      },
+    ];
+  return [];
+}

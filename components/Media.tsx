@@ -32,6 +32,7 @@ import {
   type Source,
   type Film,
   type Action,
+  players,
 } from "../lib/model";
 import { useCatalog } from "../lib/client";
 import {
@@ -209,6 +210,23 @@ function Choices({
       )}
       {!sources.length && (
         <p className="muted">هنوز لینکی برای این عنوان منتشر نشده است.</p>
+      )}
+      {!!selected && !!players(selected.url, platform).length && (
+        <>
+          <h3>پخش در پلیرهای دیگر</h3>
+          <div className="playerChips">
+            {players(selected.url, platform).map((p) => (
+              <a
+                key={p.name}
+                href={p.url}
+                onClick={(e) => open(e, "stream", selected, p.url)}
+                aria-label={"پخش در " + p.name}
+              >
+                ▶ {p.name}
+              </a>
+            ))}
+          </div>
+        </>
       )}
       <VLCHelp />
     </div>
