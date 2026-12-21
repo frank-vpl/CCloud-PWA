@@ -224,13 +224,20 @@ export default function Home() {
     { view: "movies", id: 0, order: "created", page: 0 },
     revision,
   );
+  const popular = useCatalog(
+    { view: "popular", id: 0, order: "created", page: 0 },
+    revision,
+  );
   const series = useCatalog(
     { view: "series", id: 0, order: "created", page: 0 },
     revision,
   );
   const first = movies.data?.films ?? initial.movies,
     second = series.data?.films ?? initial.series;
-  const highlights = unique([...featured, ...first], key).slice(0, 8);
+  const highlights = unique(
+    [...(popular.data?.films ?? []), ...featured, ...first],
+    key,
+  ).slice(0, 8);
   return (
     <main className="homePage">
       <nav className="chips" aria-label="مرور فهرست">
