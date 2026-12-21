@@ -119,6 +119,7 @@ function Choices({
   const normal = sources.filter((x) => !trailer(x));
   const teasers = sources.filter(trailer);
   const selected = preferred(normal, prefs.quality);
+  const [picked, setPicked] = useState("");
   const open = async (
     e: React.MouseEvent,
     action: Action,
@@ -151,41 +152,68 @@ function Choices({
   };
   function row(s: Source, i: number) {
     const best = s === selected || (!normal.length && i === 0);
+    const isPicked = picked === s.url + i;
     return (
-      <div key={s.url + i} className={"srcRow" + (best ? " best" : "")}>
-        <a
-          className="srcTitle"
-          href={vlcURL(s.url, "stream", platform)}
-          onClick={(e) =>
-            open(e, "stream", s, vlcURL(s.url, "stream", platform))
-          }
-          aria-label={"پخش در VLC، " + sourceName(s)}
-        >
-          <span className="playIcon">
-            <Play size={16} fill="currentColor" />
-          </span>
-          <span>
-            <b dir="auto">
-              {s.quality || (label ? "کیفیت اصلی" : "پخش مستقیم")}
-            </b>
-            <small dir="ltr">
-              {[s.type.toUpperCase(), "VLC"].filter(Boolean).join("  ·  ")}
-            </small>
-          </span>
-        </a>
-        <Copy text={s.url} />
-        {direct(s) && (
+      <div key={s.url + i} className={"srcPick" + (isPicked ? " picked" : "")}>
+        <div className={"srcRow" + (best ? " best" : "")}>
           <a
-            className="iconbutton quiet"
-            aria-label={platform === "ios" ? "دانلود در VLC" : "دانلود فایل"}
-            title={platform === "ios" ? "دانلود در VLC" : "دانلود فایل"}
-            href={vlcURL(s.url, "download", platform)}
-            onClick={(e) =>
-              open(e, "download", s, vlcURL(s.url, "download", platform))
-            }
+            className="srcTitle"
+            href="#"
+            onClick={(e) => {
+              e.preventDefault();
+              setPicked(isPicked ? "" : s.url + i);
+            }}
+            aria-label={"انتخاب کیفیت، " + sourceName(s)}
           >
-            <Download size={20} />
+            <span className="playIcon">
+              <Play size={16} fill="currentColor" />
+            </span>
+            <span>
+              <b dir="auto">
+                {s.quality || (label ? "کیفیت اصلی" : "پخش مستقیم")}
+              </b>
+              <small dir="ltr">
+                {[s.type.toUpperCase(), "پلیر"].filter(Boolean).join("  ·  ")}
+              </small>
+            </span>
           </a>
+          <Copy text={s.url} />
+          {direct(s) && (
+            <a
+              className="iconbutton quiet"
+              aria-label={platform === "ios" ? "دانلود در VLC" : "دانلود فایل"}
+              title={platform === "ios" ? "دانلود در VLC" : "دانلود فایل"}
+              href={vlcURL(s.url, "download", platform)}
+              onClick={(e) =>
+                open(e, "download", s, vlcURL(s.url, "download", platform))
+              }
+            >
+              <Download size={20} />
+            </a>
+          )}
+        </div>
+        {isPicked && (
+          <div className="playerChips">
+            <a
+              href={vlcURL(s.url, "stream", platform)}
+              onClick={(e) =>
+                open(e, "stream", s, vlcURL(s.url, "stream", platform))
+              }
+              aria-label="پخش در VLC"
+            >
+              ▶ VLC
+            </a>
+            {players(s.url, platform).map((p) => (
+              <a
+                key={p.name}
+                href={p.url}
+                onClick={(e) => open(e, "stream", s, p.url)}
+                aria-label={"پخش در " + p.name}
+              >
+                ▶ {p.name}
+              </a>
+            ))}
+          </div>
         )}
       </div>
     );
@@ -195,10 +223,7 @@ function Choices({
       {!!normal.length && (
         <div className="groupLabel">
           <TrafficCone size={18} />
-          پخش در VLC
-          <span>
-            {normal.some(direct) ? "کپی یا دانلود در VLC" : "کپی لینک"}
-          </span>
+          پخش در پلیر<span>{"کیفیت را انتخاب کن، بعد پلیر را"}</span>
         </div>
       )}
       {normal.map(row)}
@@ -210,23 +235,6 @@ function Choices({
       )}
       {!sources.length && (
         <p className="muted">هنوز لینکی برای این عنوان منتشر نشده است.</p>
-      )}
-      {!!selected && !!players(selected.url, platform).length && (
-        <>
-          <h3>پخش در پلیرهای دیگر</h3>
-          <div className="playerChips">
-            {players(selected.url, platform).map((p) => (
-              <a
-                key={p.name}
-                href={p.url}
-                onClick={(e) => open(e, "stream", selected, p.url)}
-                aria-label={"پخش در " + p.name}
-              >
-                ▶ {p.name}
-              </a>
-            ))}
-          </div>
-        </>
       )}
       <VLCHelp />
     </div>

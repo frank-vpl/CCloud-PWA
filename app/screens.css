@@ -1378,3 +1378,9 @@ dialog::backdrop {
   transform: scale(0.96);
   background: rgba(250, 16, 49, 0.18);
 }
+.srcPick .playerChips {
+  margin: 8px 4px 12px;
+}
+.srcPick.picked .srcRow {
+  border-color: rgba(250, 16, 49, 0.55);
+}

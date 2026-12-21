@@ -159,7 +159,7 @@ export function Hero({
             ) : (
               <ListVideo size={21} />
             )}
-            {isMovie(f) ? "پخش در VLC" : "قسمت‌ها"}
+            {isMovie(f) ? "پخش در پلیر" : "قسمت‌ها"}
           </button>
           {!detail && (
             <button className="btn glass" onClick={() => select({ film: f })}>
@@ -242,7 +242,7 @@ export default function Home() {
       <div className="shelves">
         {movies.state === "error" && <Notice r={movies} />}
         <Shelf
-          title="اخیراً در VLC"
+          title="اخیراً دیده‌شده"
           tab="history"
           items={unique(
             data.recent.map((v) => v.film),
