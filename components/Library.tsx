@@ -52,6 +52,15 @@ export function Favorites() {
         ...old,
         saved: unique([...old.saved, ...incoming], key),
       }));
+      for (const f of incoming)
+        fetch("/api/favorites", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            film: (f.type === "movie" ? "m" : "s") + f.id,
+            add: true,
+          }),
+        }).catch(() => {});
       say(fa(merged.length - data.saved.length) + " عنوان اضافه شد");
     } catch {
       say("فایل JSON معتبر با حجم کمتر از ۱۶ مگابایت انتخاب کن.");
