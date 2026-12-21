@@ -1791,3 +1791,14 @@ dialog::backdrop {
   bottom: 18px;
   z-index: 5;
 }
+.iranWarn {
+  margin: 4px 0 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(250, 16, 49, 0.45);
+  background: rgba(250, 16, 49, 0.12);
+  color: #ffb3bf;
+  font-weight: 700;
+  font-size: 14px;
+  text-align: center;
+}

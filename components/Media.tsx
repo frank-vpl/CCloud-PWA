@@ -248,10 +248,16 @@ function Choices({
           پخش در پلیر<span>{"کیفیت را انتخاب کن، بعد پلیر را"}</span>
         </div>
       )}
+      {!!normal.length && (
+        <p className="iranWarn">
+          ⚠️ لینک‌های دانلود فقط با آی‌پی ایران در دسترسن
+        </p>
+      )}
       {normal.map(row)}
       {!!teasers.length && (
         <>
           <h3>تیزر</h3>
+          <p className="iranWarn">⚠️ تیزر فقط با آی‌پی ایران در دسترسه</p>
           {teasers.map(row)}
         </>
       )}
