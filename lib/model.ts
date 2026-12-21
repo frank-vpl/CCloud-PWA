@@ -385,3 +385,81 @@ export function players(value: string, platform: Platform): Player[] {
     ];
   return [];
 }
+export type PlayerInstall = { name: string; url: string; note: string };
+export function playerInstalls(platform: Platform): PlayerInstall[] {
+  if (platform === "android")
+    return [
+      { name: "VLC", url: vlcInstall.android, note: "گوگل‌پلی" },
+      {
+        name: "MX Player",
+        url: "https://play.google.com/store/apps/details?id=com.mxtech.videoplayer.ad",
+        note: "گوگل‌پلی",
+      },
+      {
+        name: "KMPlayer",
+        url: "https://play.google.com/store/apps/details?id=com.kmplayer",
+        note: "گوگل‌پلی",
+      },
+      {
+        name: "BSPlayer",
+        url: "https://play.google.com/store/apps/details?id=com.bsplayer.bspandroid.free",
+        note: "گوگل‌پلی",
+      },
+      {
+        name: "Just Player",
+        url: "https://play.google.com/store/apps/details?id=com.brouken.player",
+        note: "گوگل‌پلی",
+      },
+    ];
+  if (platform === "ios")
+    return [
+      { name: "VLC", url: vlcInstall.ios, note: "اپ استور" },
+      {
+        name: "Infuse",
+        url: "https://apps.apple.com/app/id1136220934",
+        note: "اپ استور",
+      },
+      {
+        name: "nPlayer",
+        url: "https://apps.apple.com/app/id1116905928",
+        note: "اپ استور",
+      },
+      {
+        name: "Outplayer",
+        url: "https://apps.apple.com/app/id1445319158",
+        note: "اپ استور",
+      },
+      {
+        name: "PlayerXtreme",
+        url: "https://apps.apple.com/app/id449153511",
+        note: "اپ استور",
+      },
+    ];
+  const desktop: PlayerInstall[] = [
+    {
+      name: "VLC",
+      url: "https://www.videolan.org/vlc/",
+      note: "ویندوز · لینوکس · مک",
+    },
+    {
+      name: "mpv",
+      url: "https://mpv.io/installation/",
+      note: "ویندوز · لینوکس · مک",
+    },
+    {
+      name: "SMPlayer",
+      url: "https://www.smplayer.info/en/downloads",
+      note: "ویندوز · لینوکس",
+    },
+    { name: "PotPlayer", url: "https://potplayer.daum.net/", note: "ویندوز" },
+    {
+      name: "MPC-HC",
+      url: "https://github.com/clsid2/mpc-hc/releases",
+      note: "ویندوز",
+    },
+    { name: "IINA", url: "https://iina.io/", note: "مک" },
+  ];
+  return platform === "windows"
+    ? desktop.filter((p) => p.note.includes("ویندوز"))
+    : desktop;
+}

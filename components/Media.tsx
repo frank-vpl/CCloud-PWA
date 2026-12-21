@@ -33,6 +33,7 @@ import {
   type Film,
   type Action,
   players,
+  playerInstalls,
 } from "../lib/model";
 import { useCatalog } from "../lib/client";
 import {
@@ -82,11 +83,16 @@ function VLCHelp() {
     <details className="help">
       <summary>
         <CircleHelp size={17} />
-        اگر VLC باز نشد
+        اگر پلیر باز نشد
       </summary>
       <p>
-        لینک را کپی کن و در بخش «شبکه» در VLC، گزینهٔ «باز کردن جریان شبکه» را
-        بزن.
+        اول مطمئن شو یکی از پلیرهای زیر روی دستگاهت نصب است؛ بعد کیفیت را انتخاب
+        کن و دکمهٔ همان پلیر را بزن. اگر باز نشد، لینک را با دکمهٔ کپی بردار و
+        داخل پلیر از بخش «باز کردن لینک / جریان شبکه» (Open URL / Network
+        Stream) واردش کن؛ تو VLC این بخش «شبکه» است، تو MX Player و KMPlayer و
+        BSPlayer از منوی ⋮ گزینهٔ «باز کردن لینک»، تو Infuse و nPlayer و
+        Outplayer از «افزودن فایل / URL»، و تو PotPlayer و MPC-HC و mpv و IINA
+        با Ctrl+U یا Open URL.
       </p>
       {platform === "windows" && (
         <a href="/vlc-protocol.reg" download>
@@ -94,14 +100,12 @@ function VLCHelp() {
           فعال‌سازی باز شدن مستقیم در VLC ویندوز (یک بار اجرا کن)
         </a>
       )}
-      <a href={vlcInstall[platform]} rel="noreferrer" target="_blank">
-        <ExternalLink size={17} />
-        {platform === "ios"
-          ? "نصب VLC از اپ استور"
-          : platform === "android"
-            ? "نصب VLC از گوگل‌پلی"
-            : "نصب VLC برای دسکتاپ"}
-      </a>
+      {playerInstalls(platform).map((p) => (
+        <a key={p.name} href={p.url} rel="noreferrer" target="_blank">
+          <ExternalLink size={17} />
+          نصب {p.name} · {p.note}
+        </a>
+      ))}
     </details>
   );
 }

@@ -24,8 +24,8 @@ import {
   importFavorites,
   key,
   nameOf,
+  playerInstalls,
   unique,
-  vlcInstall,
 } from "../lib/model";
 import { usePlatform } from "./Media";
 import { type Prefs } from "../lib/client";
@@ -478,6 +478,7 @@ function Profile() {
 export function Settings() {
   const { prefs, setPrefs, open, go } = useShell();
   const [askCache, setAskCache] = useState(false);
+  const [askPlayers, setAskPlayers] = useState(false);
   const platform = usePlatform();
   const device =
     platform === "ios"
@@ -549,11 +550,11 @@ export function Settings() {
           افزودن به صفحهٔ اصلی
           <ChevronLeft />
         </button>
-        <a target="_blank" rel="noreferrer" href={vlcInstall[platform]}>
+        <button onClick={() => setAskPlayers(true)}>
           <TrafficCone />
-          نصب VLC
+          نصب پلیر
           <ChevronLeft />
-        </a>
+        </button>
         {platform === "windows" && (
           <a href="/vlc-protocol.reg" download>
             <TrafficCone />
@@ -572,6 +573,45 @@ export function Settings() {
           <ChevronLeft />
         </button>
       </div>
+      {askPlayers && (
+        <div
+          className="confirmBackdrop"
+          role="presentation"
+          onClick={() => setAskPlayers(false)}
+        >
+          <div
+            className="confirmCard playerList"
+            role="dialog"
+            aria-modal="true"
+            aria-label="نصب پلیر"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="confirmIcon" aria-hidden="true">
+              ▶️
+            </div>
+            <h3>نصب پلیر</h3>
+            <p>
+              یکی از پلیرهای زیر را نصب کن تا فیلم و سریال مستقیم داخلش پخش شود.
+            </p>
+            <div className="playerInstallList">
+              {playerInstalls(platform).map((p) => (
+                <a key={p.name} href={p.url} target="_blank" rel="noreferrer">
+                  <b>{p.name}</b>
+                  <small>{p.note}</small>
+                </a>
+              ))}
+            </div>
+            <div className="confirmActions">
+              <button
+                className="confirmStay"
+                onClick={() => setAskPlayers(false)}
+              >
+                بستن
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       {askCache && (
         <ConfirmDialog
           icon="🧹"
