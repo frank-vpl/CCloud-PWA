@@ -85,6 +85,7 @@ export type Shell = {
   back: () => void;
   open: (layer: Layer) => void;
   say: (value: string) => void;
+  toast: string;
   copy: (value: string) => Promise<void>;
   revision: number;
   reload: () => void;
@@ -364,6 +365,7 @@ export function Sheet({
   close: () => void;
   viewer?: boolean;
 }) {
+  const { toast } = useShell();
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const el = ref.current!;
@@ -400,6 +402,12 @@ export function Sheet({
           </button>
         </div>
         <div className="sheetBody">{children}</div>
+        {toast && (
+          <div className="toast sheetToast" role="status">
+            <Check size={18} />
+            {toast}
+          </div>
+        )}
       </div>
     </dialog>
   );

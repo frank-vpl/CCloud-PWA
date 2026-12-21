@@ -627,6 +627,7 @@ export default function CCloud() {
     prefs,
     setPrefs,
     say,
+    toast,
     copy,
     record,
   };
