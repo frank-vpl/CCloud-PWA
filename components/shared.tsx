@@ -462,7 +462,6 @@ export function PlayerInstallList({
         {players.map((p) => (
           <button key={p.name} onClick={() => setPicked(p)}>
             <b>نصب {p.name}</b>
-            <small>{p.note}</small>
           </button>
         ))}
       </div>
