@@ -11,6 +11,7 @@ type BotFilm = {
   title: string;
   name: string;
   story: string;
+  description?: string;
   director: string;
   cast: string;
   countries: string;
@@ -50,14 +51,7 @@ export async function GET(req: Request) {
             botKey: f.key,
             type: f.serie ? "serie" : "movie",
             title: f.title,
-            description: [
-              f.name && f.name !== f.title ? "نام فارسی: " + f.name : "",
-              f.director ? "کارگردان: " + f.director : "",
-              f.cast ? "ستارگان: " + f.cast : "",
-              f.story ? "خلاصه داستان: " + f.story : "",
-            ]
-              .filter(Boolean)
-              .join("\n"),
+            description: f.description || "",
             duration: f.duration || "",
             year: f.year || 0,
             imdb: f.score || 0,

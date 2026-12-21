@@ -50,6 +50,7 @@ type BotFilm = {
   title: string;
   name: string;
   story: string;
+  description?: string;
   director: string;
   cast: string;
   countries: string;
@@ -64,9 +65,7 @@ type BotFilm = {
 // The bot's most-downloaded list, served by the bot itself on loopback.
 async function loadPopular(page: number): Promise<Page> {
   const response = await fetch(
-    (process.env.CCLOUD_BOT_URL || "http://127.0.0.1:48081") +
-      "/internal/popular?page=" +
-      page,
+    "http://127.0.0.1:48081/internal/popular?page=" + page,
     {
       cache: "no-store",
       signal: AbortSignal.timeout(10500),
@@ -79,14 +78,7 @@ async function loadPopular(page: number): Promise<Page> {
       id: f.id,
       type: f.serie ? ("serie" as const) : ("movie" as const),
       title: f.title,
-      description: [
-        f.name && f.name !== f.title ? "نام فارسی: " + f.name : "",
-        f.director ? "کارگردان: " + f.director : "",
-        f.cast ? "ستارگان: " + f.cast : "",
-        f.story ? "خلاصه داستان: " + f.story : "",
-      ]
-        .filter(Boolean)
-        .join("\n"),
+      description: f.description || "",
       duration: f.duration || "",
       year: f.year || 0,
       imdb: f.score || 0,
@@ -168,9 +160,7 @@ async function loggedIn(req: Request) {
   if ((sessions.get(sid) || 0) > Date.now()) return true;
   try {
     const response = await fetch(
-      (process.env.CCLOUD_BOT_URL || "http://127.0.0.1:48081") +
-        "/internal/session?sid=" +
-        sid,
+      "http://127.0.0.1:48081/internal/session?sid=" + sid,
       {
         cache: "no-store",
         signal: AbortSignal.timeout(8000),
