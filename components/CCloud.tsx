@@ -4,6 +4,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   Check,
+  Clapperboard,
+  Globe2,
+  MonitorPlay,
   Download,
   Heart,
   History,
@@ -130,6 +133,46 @@ function Bar({ film }: { film?: Film }) {
         })}
       </div>
     </header>
+  );
+}
+const side = [
+  ["home", House],
+  ["movies", Clapperboard],
+  ["series", MonitorPlay],
+  ["countries", Globe2],
+  ["search", Search],
+  ["favorites", Heart],
+  ["history", History],
+  ["downloads", Download],
+  ["settings", Cog],
+] as const;
+function SideNav() {
+  const { tab, go } = useShell();
+  return (
+    <aside className="sideNav" aria-label="منوی اصلی">
+      <button
+        className="sideBrand"
+        aria-label="سی‌کلاد، خانه"
+        onClick={() => go("home")}
+        dir="ltr"
+      >
+        <Bolt />
+        CCloud
+      </button>
+      <nav>
+        {side.map(([t, Icon]) => (
+          <button
+            key={t}
+            aria-current={tab === t ? "page" : undefined}
+            className={tab === t ? "active" : ""}
+            onClick={() => go(t)}
+          >
+            <Icon size={21} />
+            {titles[t]}
+          </button>
+        ))}
+      </nav>
+    </aside>
   );
 }
 function Bottom() {
@@ -622,6 +665,7 @@ export default function CCloud() {
         </div>
         {detail && <Detail sel={detail} key={key(detail.film)} />}
         {!detail && <Bottom />}
+        <SideNav />
         {layer && <Overlay layer={layer} close={back} />}
         {toast && !layer && (
           <div className="toast" role="status">
