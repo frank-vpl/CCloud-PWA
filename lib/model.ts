@@ -205,9 +205,7 @@ export function vlcURL(
       u.search +
       "#Intent;scheme=" +
       u.protocol.slice(0, -1) +
-      ";package=org.videolan.vlc;type=video/*;S.browser_fallback_url=" +
-      encodeURIComponent("https://pwa.ccloudtvapp.com/?need=VLC") +
-      ";end"
+      ";package=org.videolan.vlc;type=video/*;end"
     );
   }
   // Windows VLC has no vlc:// handler; a .m3u playlist opens in VLC instead.
@@ -337,11 +335,7 @@ export function players(value: string, platform: Platform): Player[] {
     u.protocol.slice(0, -1) +
     ";package=" +
     pkg +
-    ";type=video/*;S.browser_fallback_url=" +
-    encodeURIComponent(
-      "https://pwa.ccloudtvapp.com/?need=" + encodeURIComponent(name),
-    ) +
-    ";end";
+    ";type=video/*;end";
   if (platform === "android")
     return [
       {
@@ -576,11 +570,7 @@ export function downloadManagers(value: string, platform: Platform): Player[] {
     u.protocol.slice(0, -1) +
     ";package=" +
     pkg +
-    ";action=android.intent.action.VIEW;S.browser_fallback_url=" +
-    encodeURIComponent(
-      "https://pwa.ccloudtvapp.com/?need=" + encodeURIComponent(name),
-    ) +
-    ";end";
+    ";action=android.intent.action.VIEW;end";
   if (platform === "android")
     return [
       {
