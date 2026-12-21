@@ -467,6 +467,13 @@ export default function CCloud() {
     const old = history.scrollRestoration;
     history.scrollRestoration = "manual";
     history.replaceState({ ...history.state, ccloud: 0 }, "");
+    window.scrollTo(0, 0);
+    requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+      document.querySelectorAll(".rail").forEach((el) => {
+        el.scrollLeft = 0;
+      });
+    });
     const pop = (e: PopStateEvent) => {
       const n = e.state?.ccloud ?? 0;
       const item = stack.current[n];

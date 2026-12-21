@@ -238,6 +238,9 @@ export function Shelf({
   items: Film[];
 }) {
   const rail = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (rail.current) rail.current.scrollLeft = 0;
+  }, []);
   const { go } = useShell();
   const slide = (sign: number) => {
     const r = rail.current;
