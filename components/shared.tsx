@@ -327,7 +327,7 @@ export function Copy({
   label?: string;
   word?: boolean;
 }) {
-  const { copy } = useShell();
+  const { copy, say } = useShell();
   const [ok, set] = useState(false);
   return (
     <button
@@ -336,6 +336,7 @@ export function Copy({
       onClick={async () => {
         try {
           await copy(text);
+          say("لینک دانلود کپی شد");
           set(true);
           setTimeout(() => set(false), 1650);
         } catch {}
