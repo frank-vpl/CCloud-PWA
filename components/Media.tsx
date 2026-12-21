@@ -80,32 +80,35 @@ export function usePlatform() {
 function VLCHelp() {
   const platform = usePlatform();
   return (
-    <details className="help">
+    <details className="help playerHelp">
       <summary>
         <CircleHelp size={17} />
         اگر پلیر باز نشد
       </summary>
-      <p>
-        اول مطمئن شو یکی از پلیرهای زیر روی دستگاهت نصب است؛ بعد کیفیت را انتخاب
-        کن و دکمهٔ همان پلیر را بزن. اگر باز نشد، لینک را با دکمهٔ کپی بردار و
-        داخل پلیر از بخش «باز کردن لینک / جریان شبکه» (Open URL / Network
-        Stream) واردش کن؛ تو VLC این بخش «شبکه» است، تو MX Player و KMPlayer و
-        BSPlayer از منوی ⋮ گزینهٔ «باز کردن لینک»، تو Infuse و nPlayer و
-        Outplayer از «افزودن فایل / URL»، و تو PotPlayer و MPC-HC و mpv و IINA
-        با Ctrl+U یا Open URL.
-      </p>
+      <ol className="helpSteps">
+        <li>یکی از پلیرهای زیر را روی دستگاهت نصب کن.</li>
+        <li>کیفیت را انتخاب کن و دکمهٔ همان پلیر را بزن.</li>
+        <li>
+          اگر باز نشد، لینک را با دکمهٔ کپی بردار و داخل پلیر از بخش «باز کردن
+          لینک / جریان شبکه» واردش کن؛ تو VLC بخش «شبکه»، تو MX Player و
+          KMPlayer و BSPlayer از منوی ⋮، تو Infuse و nPlayer و Outplayer از
+          «افزودن فایل / URL»، و تو پلیرهای دسکتاپ با Open URL.
+        </li>
+      </ol>
       {platform === "windows" && (
-        <a href="/vlc-protocol.reg" download>
-          <ExternalLink size={17} />
-          فعال‌سازی باز شدن مستقیم در VLC ویندوز (یک بار اجرا کن)
+        <a className="helpInstall" href="/vlc-protocol.reg" download>
+          <b>فعال‌سازی باز شدن مستقیم در VLC ویندوز</b>
+          <small>یک بار اجرا کن</small>
         </a>
       )}
-      {playerInstalls(platform).map((p) => (
-        <a key={p.name} href={p.url} rel="noreferrer" target="_blank">
-          <ExternalLink size={17} />
-          نصب {p.name} · {p.note}
-        </a>
-      ))}
+      <div className="playerInstallList">
+        {playerInstalls(platform).map((p) => (
+          <a key={p.name} href={p.url} rel="noreferrer" target="_blank">
+            <b>نصب {p.name}</b>
+            <small>{p.note}</small>
+          </a>
+        ))}
+      </div>
     </details>
   );
 }
