@@ -228,6 +228,7 @@ export function Grid({ items }: { items: Film[] }) {
     </div>
   );
 }
+const railScroll = new Map<string, number>();
 export function Shelf({
   title,
   tab,
@@ -240,13 +241,13 @@ export function Shelf({
   const rail = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const r = rail.current;
-    if (r) {
-      r.scrollLeft = 0;
-      requestAnimationFrame(() => {
-        r.scrollLeft = 0;
-      });
-    }
-  }, [items]);
+    if (!r) return;
+    const saved = railScroll.get(title) || 0;
+    r.scrollLeft = saved;
+    requestAnimationFrame(() => {
+      r.scrollLeft = saved;
+    });
+  }, [items, title]);
   const { go } = useShell();
   const slide = (sign: number) => {
     const r = rail.current;
@@ -268,7 +269,11 @@ export function Shelf({
         </button>
       </div>
       <div className="railWrap">
-        <div className="rail" ref={rail}>
+        <div
+          className="rail"
+          ref={rail}
+          onScroll={(e) => railScroll.set(title, e.currentTarget.scrollLeft)}
+        >
           {items.map((f) => (
             <Poster key={key(f)} film={f} />
           ))}
