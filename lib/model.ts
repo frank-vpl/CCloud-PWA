@@ -36,7 +36,7 @@ export type Action = "stream" | "download";
 export const appStore = "https://apps.apple.com/app/id650377962";
 export const fa = (v: string | number) =>
   String(v).replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
-export const key = (f: Film) => f.type + ":" + f.id;
+export const key = (f: Film) => (f.type === "movie" ? "m" : "s") + ":" + f.id;
 export const isMovie = (f: Film) => f.type === "movie";
 export const kind = (f: Film) => (isMovie(f) ? "فیلم" : "سریال");
 export const ink = (s: string) => /[^\p{White_Space}\p{Cf}\p{Cc}]/u.test(s);

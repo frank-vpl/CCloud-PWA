@@ -482,6 +482,31 @@ export function Settings() {
           پخش لینک مستقیم
           <ChevronLeft />
         </button>
+        <button
+          onClick={async () => {
+            if (
+              !confirm(
+                "همهٔ کش مرورگر برای سی‌کلاد پاک شود؟ ورودت سر جایش می‌ماند.",
+              )
+            )
+              return;
+            try {
+              if ("caches" in window)
+                for (const name of await caches.keys())
+                  await caches.delete(name);
+              if ("serviceWorker" in navigator)
+                for (const reg of await navigator.serviceWorker.getRegistrations())
+                  await reg.unregister();
+              localStorage.clear();
+              sessionStorage.clear();
+            } catch {}
+            location.reload();
+          }}
+        >
+          <Trash2 />
+          پاک کردن کش مرورگر
+          <ChevronLeft />
+        </button>
       </div>
       <h2>نسخه‌های دیگر سی‌کلاد</h2>
       <div className="group">

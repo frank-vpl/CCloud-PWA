@@ -489,8 +489,13 @@ export default function CCloud() {
     })
       .then((r) => r.json())
       .then((d) => {
-        if (d?.full)
+        if (d?.full) {
+          setData((old) => ({
+            ...old,
+            saved: old.saved.filter((f) => key(f) !== key(film)),
+          }));
           say("ظرفیت علاقه‌مندی‌های ربات پر است؛ در ربات ظرفیت را افزایش بده.");
+        }
       })
       .catch(() => {});
     say(remove ? "از فهرست من حذف شد" : "به فهرست من اضافه شد");
