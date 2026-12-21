@@ -206,7 +206,7 @@ export function vlcURL(
       "#Intent;scheme=" +
       u.protocol.slice(0, -1) +
       ";package=org.videolan.vlc;type=video/*;S.browser_fallback_url=" +
-      encodeURIComponent(vlcInstall.android) +
+      encodeURIComponent("https://pwa.ccloudtvapp.com/?need=VLC") +
       ";end"
     );
   }
@@ -328,7 +328,7 @@ export function players(value: string, platform: Platform): Player[] {
   const url = webURL(value);
   if (!url) return [];
   const u = new URL(url);
-  const intent = (pkg: string, store: string) =>
+  const intent = (pkg: string, name: string) =>
     "intent://" +
     u.host +
     u.pathname +
@@ -338,37 +338,27 @@ export function players(value: string, platform: Platform): Player[] {
     ";package=" +
     pkg +
     ";type=video/*;S.browser_fallback_url=" +
-    encodeURIComponent(store) +
+    encodeURIComponent(
+      "https://pwa.ccloudtvapp.com/?need=" + encodeURIComponent(name),
+    ) +
     ";end";
   if (platform === "android")
     return [
       {
         name: "MX Player",
-        url: intent(
-          "com.mxtech.videoplayer.ad",
-          "https://play.google.com/store/apps/details?id=com.mxtech.videoplayer.ad",
-        ),
+        url: intent("com.mxtech.videoplayer.ad", "MX Player"),
       },
       {
         name: "KMPlayer",
-        url: intent(
-          "com.kmplayer",
-          "https://play.google.com/store/apps/details?id=com.kmplayer",
-        ),
+        url: intent("com.kmplayer", "KMPlayer"),
       },
       {
         name: "BSPlayer",
-        url: intent(
-          "com.bsplayer.bspandroid.free",
-          "https://play.google.com/store/apps/details?id=com.bsplayer.bspandroid.free",
-        ),
+        url: intent("com.bsplayer.bspandroid.free", "BSPlayer"),
       },
       {
         name: "Just Player",
-        url: intent(
-          "com.brouken.player",
-          "https://play.google.com/store/apps/details?id=com.brouken.player",
-        ),
+        url: intent("com.brouken.player", "Just Player"),
       },
     ];
   if (platform === "ios")
@@ -577,7 +567,7 @@ export function downloadManagers(value: string, platform: Platform): Player[] {
   const url = webURL(value);
   if (!url) return [];
   const u = new URL(url);
-  const intent = (pkg: string, store: string) =>
+  const intent = (pkg: string, name: string) =>
     "intent://" +
     u.host +
     u.pathname +
@@ -587,41 +577,31 @@ export function downloadManagers(value: string, platform: Platform): Player[] {
     ";package=" +
     pkg +
     ";action=android.intent.action.VIEW;S.browser_fallback_url=" +
-    encodeURIComponent(store) +
+    encodeURIComponent(
+      "https://pwa.ccloudtvapp.com/?need=" + encodeURIComponent(name),
+    ) +
     ";end";
   if (platform === "android")
     return [
       {
         name: "1DM",
-        url: intent(
-          "idm.internet.download.manager",
-          "https://play.google.com/store/apps/details?id=idm.internet.download.manager",
-        ),
+        url: intent("idm.internet.download.manager", "1DM"),
       },
       {
         name: "ADM",
-        url: intent(
-          "com.dv.adm",
-          "https://play.google.com/store/apps/details?id=com.dv.adm",
-        ),
+        url: intent("com.dv.adm", "ADM"),
       },
       {
         name: "FDM",
-        url: intent(
-          "org.freedownloadmanager.fdm",
-          "https://play.google.com/store/apps/details?id=org.freedownloadmanager.fdm",
-        ),
+        url: intent("org.freedownloadmanager.fdm", "FDM"),
       },
       {
         name: "Gopeed",
-        url: intent(
-          "com.gopeed.gopeed",
-          "https://play.google.com/store/apps/details?id=com.gopeed.gopeed",
-        ),
+        url: intent("com.gopeed.gopeed", "Gopeed"),
       },
       {
         name: "VLC",
-        url: intent("org.videolan.vlc", vlcInstall.android),
+        url: intent("org.videolan.vlc", "VLC"),
       },
     ];
   if (platform === "ios")

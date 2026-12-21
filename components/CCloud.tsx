@@ -21,6 +21,9 @@ import {
   isMovie,
   key,
   nameOf,
+  platformOf,
+  playerInstalls,
+  downloadManagerInstalls,
   sourceName,
   trailer,
   unique,
@@ -43,6 +46,7 @@ import {
   type Layer,
   useShell,
   ConfirmDialog,
+  PlayerInstallList,
 } from "./shared";
 import Home from "./Home";
 import { Detail, Overlay } from "./Media";
@@ -404,6 +408,11 @@ export default function CCloud() {
   const [prefs, setPrefs] = useState<Prefs>(initialPrefs);
   const [mounted, setMounted] = useState(false);
   const [toast, setToast] = useState("");
+  const [need, setNeed] = useState("");
+  useEffect(() => {
+    const n = new URLSearchParams(location.search).get("need");
+    if (n) setNeed(n);
+  }, []);
   const [copyFail, setCopyFail] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const say = useCallback((text: string) => {
@@ -676,6 +685,38 @@ export default function CCloud() {
         {!detail && <Bottom />}
         <SideNav />
         {layer && <Overlay layer={layer} close={back} />}
+        {need && (
+          <div
+            className="confirmBackdrop"
+            role="presentation"
+            onClick={() => setNeed("")}
+          >
+            <div
+              className="confirmCard"
+              role="dialog"
+              aria-modal="true"
+              aria-label={"نصب " + need}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="confirmIcon" aria-hidden="true">
+                📥
+              </div>
+              <h3>{need} روی گوشی‌ات نصب نیست</h3>
+              <p>از یکی از این راه‌ها نصبش کن:</p>
+              <PlayerInstallList
+                players={[
+                  ...playerInstalls(platformOf(navigator.userAgent)),
+                  ...downloadManagerInstalls(platformOf(navigator.userAgent)),
+                ].filter((x) => x.name === need)}
+              />
+              <div className="confirmActions">
+                <button className="confirmStay" onClick={() => setNeed("")}>
+                  برگرد
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
         {toast && !layer && (
           <div className="toast" role="status">
             <Check size={18} />
