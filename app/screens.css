@@ -1771,3 +1771,18 @@ dialog::backdrop {
     animation: none;
   }
 }
+@media (min-width: 1000px) {
+  .heroInfo {
+    width: min(62%, 860px);
+  }
+  .hero h1 {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+    font-size: clamp(38px, 3.6vw, 68px);
+    overflow-wrap: anywhere;
+  }
+  .hero h1.long {
+    font-size: clamp(28px, 2.6vw, 50px);
+  }
+}
