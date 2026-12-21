@@ -129,8 +129,14 @@ function Choices({
   const [playing, setPlaying] = useState("");
   const [need, setNeed] = useState("");
   const tryApp = (name: string) => {
+    let left = false;
+    const onHide = () => {
+      if (document.hidden) left = true;
+    };
+    document.addEventListener("visibilitychange", onHide);
     setTimeout(() => {
-      if (!document.hidden) setNeed(name);
+      document.removeEventListener("visibilitychange", onHide);
+      if (!left && !document.hidden) setNeed(name);
     }, 1800);
   };
   const open = async (
