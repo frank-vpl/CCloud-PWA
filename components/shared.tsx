@@ -239,8 +239,14 @@ export function Shelf({
 }) {
   const rail = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (rail.current) rail.current.scrollLeft = 0;
-  }, []);
+    const r = rail.current;
+    if (r) {
+      r.scrollLeft = 0;
+      requestAnimationFrame(() => {
+        r.scrollLeft = 0;
+      });
+    }
+  }, [items]);
   const { go } = useShell();
   const slide = (sign: number) => {
     const r = rail.current;

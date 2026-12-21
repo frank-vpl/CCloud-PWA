@@ -1837,3 +1837,6 @@ dialog::backdrop {
 .confirmActions {
   margin-top: 14px;
 }
+.rail {
+  scroll-snap-type: none;
+}
