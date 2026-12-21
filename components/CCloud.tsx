@@ -286,13 +286,13 @@ export default function CCloud() {
       .catch(() => setAuth("out"));
   }, []);
 
-  const synced = useRef(false);
   useEffect(() => {
-    if (auth !== "in" || !ready || synced.current) return;
-    synced.current = true;
-    // One account, one library: merge the bot history and favorites into the
-    // site (home shelf, history tab, my list) and push site-only favorites up.
-    (async () => {
+    if (auth !== "in" || !ready) return;
+    // The bot API is the single source of truth: favorites and history on the
+    // site are replaced by the bot's lists, so deletions made in the bot (or
+    // on another device) disappear here too, and nothing local-only lingers.
+    let alive = true;
+    const sync = async () => {
       try {
         const [history, favorites] = await Promise.all([
           fetch("/api/history", { cache: "no-store" }).then((r) =>
@@ -302,45 +302,48 @@ export default function CCloud() {
             r.ok ? r.json() : null,
           ),
         ]);
+        if (!alive || (!history && !favorites)) return;
         setData((old) => {
           let recent = old.recent;
-          if (history?.films?.length) {
-            const seen = new Set(recent.map((v) => key(v.film)));
-            const extra = history.films
-              .filter((b: { film: Film }) => !seen.has(key(b.film)))
-              .map((b: { at: number; film: Film }) => ({
-                id: "bot:" + key(b.film),
-                film: b.film,
-                label: "از ربات تلگرام",
-                at: b.at,
-                season: -1,
-                episode: -1,
-              }));
-            recent = [...recent, ...extra]
+          if (history?.films) {
+            const local = new Map(old.recent.map((v) => [key(v.film), v]));
+            recent = history.films
+              .map((b: { at: number; film: Film }) => {
+                const mine = local.get(key(b.film));
+                return mine && mine.at >= b.at
+                  ? mine
+                  : {
+                      id: "bot:" + key(b.film),
+                      film: b.film,
+                      label: "از ربات تلگرام",
+                      at: b.at,
+                      season: -1,
+                      episode: -1,
+                    };
+              })
               .sort((a, b) => b.at - a.at)
               .slice(0, 80);
           }
-          let saved = old.saved;
-          if (favorites?.films) {
-            const botKeys = new Set(favorites.films.map((f: Film) => key(f)));
-            for (const f of old.saved)
-              if (!botKeys.has(key(f)))
-                fetch("/api/favorites", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({
-                    film: (f.type === "movie" ? "m" : "s") + f.id,
-                    add: true,
-                  }),
-                }).catch(() => {});
-            saved = unique([...favorites.films, ...old.saved], key);
-          }
+          const saved = favorites?.films ? favorites.films : old.saved;
           return { ...old, recent, saved };
         });
       } catch {
-        /* offline: local library still works */
+        /* offline: keep the local copy until the next sync */
       }
-    })();
+    };
+    sync();
+    const timer = setInterval(sync, 60000);
+    const onVisible = () => {
+      if (document.visibilityState === "visible") sync();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("focus", sync);
+    return () => {
+      alive = false;
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("focus", sync);
+    };
   }, [auth, ready, setData]);
   const [prefs, setPrefs] = useState<Prefs>(initialPrefs);
   const [mounted, setMounted] = useState(false);
