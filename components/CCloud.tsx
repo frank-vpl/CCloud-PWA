@@ -321,7 +321,7 @@ export default function CCloud() {
                       episode: -1,
                     };
               })
-              .sort((a, b) => b.at - a.at)
+              .sort((a: { at: number }, b: { at: number }) => b.at - a.at)
               .slice(0, 80);
           }
           const saved = favorites?.films ? favorites.films : old.saved;
