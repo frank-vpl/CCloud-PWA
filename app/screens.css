@@ -1802,3 +1802,22 @@ dialog::backdrop {
   font-size: 14px;
   text-align: center;
 }
+:root[data-theme="light"] .profileSub.active,
+:root[data-theme="light"] .profileBar b {
+  color: #c40d27;
+}
+:root[data-theme="light"] .profileLogout {
+  color: #c40d27;
+  background: rgba(250, 16, 49, 0.08);
+}
+:root[data-theme="light"] .iranWarn {
+  color: #b30d24;
+  background: rgba(250, 16, 49, 0.08);
+}
+:root[data-theme="light"] .barTrack {
+  background: rgba(0, 0, 0, 0.08);
+}
+:root[data-theme="light"] .profileCard {
+  border-color: rgba(0, 0, 0, 0.06);
+  box-shadow: 0 14px 36px rgba(196, 13, 39, 0.12);
+}
