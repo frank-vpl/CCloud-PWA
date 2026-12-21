@@ -384,15 +384,10 @@ function Install({ close }: { close: () => void }) {
           <li key={s}>{s}</li>
         ))}
       </ol>
-      <a
-        className="btn quiet"
-        rel="noreferrer"
-        href={vlcInstall[platform]}
-        target="_blank"
-      >
-        <TrafficCone />
-        نصب VLC
-      </a>
+      <h4 className="helpSubTitle">نصب پلیر</h4>
+      <PlayerInstallList players={playerInstalls(platform)} />
+      <h4 className="helpSubTitle">نصب دانلودمنیجر</h4>
+      <PlayerInstallList players={downloadManagerInstalls(platform)} />
     </Sheet>
   );
 }
