@@ -127,8 +127,18 @@ function Choices({
   const [picked, setPicked] = useState("");
   const [downloading, setDownloading] = useState<Source | null>(null);
   const [playing, setPlaying] = useState("");
-  const [need, setNeed] = useState("");
-  const tryApp = (name: string) => {
+  const [need, setNeed] = useState<{
+    name: string;
+    url: string;
+    action: Action;
+    s: Source;
+  } | null>(null);
+  const tryApp = (
+    name: string,
+    url = "",
+    action: Action = "stream",
+    src?: Source,
+  ) => {
     let left = false;
     const onHide = () => {
       if (document.hidden) left = true;
@@ -136,7 +146,8 @@ function Choices({
     document.addEventListener("visibilitychange", onHide);
     setTimeout(() => {
       document.removeEventListener("visibilitychange", onHide);
-      if (!left && !document.hidden) setNeed(name);
+      if (!left && !document.hidden && src)
+        setNeed({ name, url, action, s: src });
     }, 1800);
   };
   const open = async (
@@ -229,8 +240,23 @@ function Choices({
                 <a
                   href={vlcURL(s.url, "stream", platform)}
                   onClick={(e) => {
-                    tryApp("VLC");
-                    open(e, "stream", s, vlcURL(s.url, "stream", platform));
+                    if (platform === "android") {
+                      e.preventDefault();
+                      setNeed({
+                        name: "VLC",
+                        url: vlcURL(s.url, "stream", platform),
+                        action: "stream",
+                        s,
+                      });
+                    } else {
+                      tryApp(
+                        "VLC",
+                        vlcURL(s.url, "stream", platform),
+                        "stream",
+                        s,
+                      );
+                      open(e, "stream", s, vlcURL(s.url, "stream", platform));
+                    }
                   }}
                   aria-label="پخش در VLC"
                 >
@@ -241,8 +267,18 @@ function Choices({
                     key={p.name}
                     href={p.url}
                     onClick={(e) => {
-                      tryApp(p.name);
-                      open(e, "stream", s, p.url);
+                      if (platform === "android") {
+                        e.preventDefault();
+                        setNeed({
+                          name: p.name,
+                          url: p.url,
+                          action: "stream",
+                          s,
+                        });
+                      } else {
+                        tryApp(p.name, p.url, "stream", s);
+                        open(e, "stream", s, p.url);
+                      }
                     }}
                     aria-label={"پخش در " + p.name}
                   >
@@ -329,8 +365,18 @@ function Choices({
                   href={m.url}
                   onClick={(e) => {
                     setDownloading(null);
-                    tryApp(m.name);
-                    open(e, "download", downloading, m.url);
+                    if (platform === "android") {
+                      e.preventDefault();
+                      setNeed({
+                        name: m.name,
+                        url: m.url,
+                        action: "download",
+                        s: downloading,
+                      });
+                    } else {
+                      tryApp(m.name, m.url, "download", downloading);
+                      open(e, "download", downloading, m.url);
+                    }
                   }}
                 >
                   <b>دانلود با {m.name}</b>
@@ -352,28 +398,40 @@ function Choices({
         <div
           className="confirmBackdrop"
           role="presentation"
-          onClick={() => setNeed("")}
+          onClick={() => setNeed(null)}
         >
           <div
             className="confirmCard"
             role="dialog"
             aria-modal="true"
-            aria-label={"نصب " + need}
+            aria-label={"نصب " + need.name}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="confirmIcon" aria-hidden="true">
               📥
             </div>
-            <h3>{need} روی گوشی‌ات نصب نیست</h3>
-            <p>از یکی از این راه‌ها نصبش کن:</p>
+            <h3>{need.name}</h3>
+            <p>اگه نصبش داری بازش کن، وگرنه از یکی از این راه‌ها نصبش کن:</p>
+            <div className="playerInstallList">
+              <a
+                href={need.url}
+                onClick={(e) => {
+                  const n = need;
+                  setNeed(null);
+                  open(e, n.action, n.s, n.url);
+                }}
+              >
+                <b>▶ باز کردن در {need.name}</b>
+              </a>
+            </div>
             <PlayerInstallList
               players={[
                 ...playerInstalls(platform),
                 ...downloadManagerInstalls(platform),
-              ].filter((x) => x.name === need)}
+              ].filter((x) => x.name === need.name)}
             />
             <div className="confirmActions">
-              <button className="confirmStay" onClick={() => setNeed("")}>
+              <button className="confirmStay" onClick={() => setNeed(null)}>
                 برگرد
               </button>
             </div>
