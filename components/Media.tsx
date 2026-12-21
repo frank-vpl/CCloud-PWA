@@ -131,6 +131,7 @@ function Choices({
     action: Action,
     s: Source,
     href: string,
+    newTab = false,
   ) => {
     if (!selection || trailer(s)) return;
     e.preventDefault();
@@ -154,7 +155,8 @@ function Choices({
       /* If the bot is unreachable, do not block playback. */
     }
     record(action, selection, label || "", s);
-    window.location.href = href;
+    if (newTab) window.open(href, "_blank", "noopener,noreferrer");
+    else window.location.href = href;
   };
   function row(s: Source, i: number) {
     const best = s === selected || (!normal.length && i === 0);
@@ -263,7 +265,7 @@ function Choices({
                 rel="noreferrer"
                 onClick={(e) => {
                   setDownloading(null);
-                  open(e, "download", downloading, downloading.url);
+                  open(e, "download", downloading, downloading.url, true);
                 }}
               >
                 <b>دانلود در مرورگر</b>
