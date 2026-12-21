@@ -163,11 +163,10 @@ function Choices({
     return true;
   };
   function row(s: Source, i: number) {
-    const best = s === selected || (!normal.length && i === 0);
     const isPicked = picked === s.url + i;
     return (
       <div key={s.url + i} className={"srcPick" + (isPicked ? " picked" : "")}>
-        <div className={"srcRow" + (best ? " best" : "")}>
+        <div className="srcRow">
           <a
             className="srcTitle"
             href="#"
