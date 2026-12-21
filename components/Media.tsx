@@ -73,7 +73,7 @@ function useLinks(f: Film) {
 }
 export function usePlatform() {
   const [platform, setPlatform] = useState<
-    "ios" | "android" | "windows" | "desktop"
+    "ios" | "android" | "windows" | "desktop" | "tv"
   >("desktop");
   useEffect(() => {
     setPlatform(platformOf(navigator.userAgent, navigator.maxTouchPoints > 1));
@@ -209,7 +209,9 @@ function Choices({
                   setPlaying(s.url);
               }}
             >
-              ▶ پخش داخل مرورگر
+              {platform === "tv"
+                ? "▶ پخش با پلیر تلویزیون"
+                : "▶ پخش داخل مرورگر"}
             </button>
             {platform !== "tv" && (
               <>

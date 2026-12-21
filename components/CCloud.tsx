@@ -247,7 +247,7 @@ function Login({ done }: { done: () => void }) {
             {busy ? "در حال بررسی…" : "ورود و شروع تماشا"}
           </button>
         </form>
-        <p className="loginHint">کد یک‌بارمصرف است و ۵ دقیقه اعتبار دارد.</p>
+        <p className="loginHint">کد یک‌بارمصرف است و ۱۰ دقیقه اعتبار دارد.</p>
       </section>
     </main>
   );
