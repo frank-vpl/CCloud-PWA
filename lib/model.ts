@@ -385,54 +385,123 @@ export function players(value: string, platform: Platform): Player[] {
     ];
   return [];
 }
-export type PlayerInstall = { name: string; url: string; note: string };
+export type PlayerSource = { label: string; url: string };
+export type PlayerInstall = {
+  name: string;
+  url: string;
+  note: string;
+  sources: PlayerSource[];
+};
+const src = (label: string, url: string): PlayerSource => ({ label, url });
 export function playerInstalls(platform: Platform): PlayerInstall[] {
   if (platform === "android")
     return [
-      { name: "VLC", url: vlcInstall.android, note: "گوگل‌پلی" },
+      {
+        name: "VLC",
+        url: vlcInstall.android,
+        note: "گوگل‌پلی",
+        sources: [
+          src("گوگل‌پلی", vlcInstall.android),
+          src(
+            "سایت رسمی",
+            "https://www.videolan.org/vlc/download-android.html",
+          ),
+          src("گیت‌هاب", "https://github.com/videolan/vlc-android"),
+        ],
+      },
       {
         name: "MX Player",
         url: "https://play.google.com/store/apps/details?id=com.mxtech.videoplayer.ad",
         note: "گوگل‌پلی",
+        sources: [
+          src(
+            "گوگل‌پلی",
+            "https://play.google.com/store/apps/details?id=com.mxtech.videoplayer.ad",
+          ),
+          src("سایت رسمی", "https://www.mxplayer.in/"),
+        ],
       },
       {
         name: "KMPlayer",
         url: "https://play.google.com/store/apps/details?id=com.kmplayer",
         note: "گوگل‌پلی",
+        sources: [
+          src(
+            "گوگل‌پلی",
+            "https://play.google.com/store/apps/details?id=com.kmplayer",
+          ),
+          src("سایت رسمی", "https://www.kmplayer.com/"),
+        ],
       },
       {
         name: "BSPlayer",
         url: "https://play.google.com/store/apps/details?id=com.bsplayer.bspandroid.free",
         note: "گوگل‌پلی",
+        sources: [
+          src(
+            "گوگل‌پلی",
+            "https://play.google.com/store/apps/details?id=com.bsplayer.bspandroid.free",
+          ),
+          src("سایت رسمی", "https://www.bsplayer.com/"),
+        ],
       },
       {
         name: "Just Player",
         url: "https://play.google.com/store/apps/details?id=com.brouken.player",
         note: "گوگل‌پلی",
+        sources: [
+          src(
+            "گوگل‌پلی",
+            "https://play.google.com/store/apps/details?id=com.brouken.player",
+          ),
+          src("گیت‌هاب", "https://github.com/moneytoo/Player/releases"),
+        ],
       },
     ];
   if (platform === "ios")
     return [
-      { name: "VLC", url: vlcInstall.ios, note: "اپ استور" },
+      {
+        name: "VLC",
+        url: vlcInstall.ios,
+        note: "اپ استور",
+        sources: [
+          src("اپ استور", vlcInstall.ios),
+          src("سایت رسمی", "https://www.videolan.org/vlc/download-ios.html"),
+          src("گیت‌هاب", "https://github.com/videolan/vlc-ios"),
+        ],
+      },
       {
         name: "Infuse",
         url: "https://apps.apple.com/app/id1136220934",
         note: "اپ استور",
+        sources: [
+          src("اپ استور", "https://apps.apple.com/app/id1136220934"),
+          src("سایت رسمی", "https://firecore.com/infuse"),
+        ],
       },
       {
         name: "nPlayer",
         url: "https://apps.apple.com/app/id1116905928",
         note: "اپ استور",
+        sources: [
+          src("اپ استور", "https://apps.apple.com/app/id1116905928"),
+          src("سایت رسمی", "https://nplayer.com/"),
+        ],
       },
       {
         name: "Outplayer",
         url: "https://apps.apple.com/app/id1445319158",
         note: "اپ استور",
+        sources: [src("اپ استور", "https://apps.apple.com/app/id1445319158")],
       },
       {
         name: "PlayerXtreme",
         url: "https://apps.apple.com/app/id449153511",
         note: "اپ استور",
+        sources: [
+          src("اپ استور", "https://apps.apple.com/app/id449153511"),
+          src("سایت رسمی", "https://playerxtreme.com/"),
+        ],
       },
     ];
   const desktop: PlayerInstall[] = [
@@ -440,24 +509,63 @@ export function playerInstalls(platform: Platform): PlayerInstall[] {
       name: "VLC",
       url: "https://www.videolan.org/vlc/",
       note: "ویندوز · لینوکس · مک",
+      sources: [
+        src("سایت رسمی", "https://www.videolan.org/vlc/"),
+        src(
+          "مایکروسافت استور",
+          "https://apps.microsoft.com/detail/xpdm1zw6815mqm",
+        ),
+        src("گیت‌هاب", "https://github.com/videolan/vlc"),
+      ],
     },
     {
       name: "mpv",
       url: "https://mpv.io/installation/",
       note: "ویندوز · لینوکس · مک",
+      sources: [
+        src("سایت رسمی", "https://mpv.io/installation/"),
+        src("گیت‌هاب", "https://github.com/mpv-player/mpv/releases"),
+      ],
     },
     {
       name: "SMPlayer",
       url: "https://www.smplayer.info/en/downloads",
       note: "ویندوز · لینوکس",
+      sources: [
+        src("سایت رسمی", "https://www.smplayer.info/en/downloads"),
+        src("گیت‌هاب", "https://github.com/smplayer-dev/smplayer/releases"),
+      ],
     },
-    { name: "PotPlayer", url: "https://potplayer.daum.net/", note: "ویندوز" },
+    {
+      name: "PotPlayer",
+      url: "https://potplayer.daum.net/",
+      note: "ویندوز",
+      sources: [
+        src("سایت رسمی", "https://potplayer.daum.net/"),
+        src(
+          "مایکروسافت استور",
+          "https://apps.microsoft.com/search?query=PotPlayer",
+        ),
+      ],
+    },
     {
       name: "MPC-HC",
       url: "https://github.com/clsid2/mpc-hc/releases",
       note: "ویندوز",
+      sources: [
+        src("گیت‌هاب", "https://github.com/clsid2/mpc-hc/releases"),
+        src("سایت رسمی", "https://mpc-hc.org/"),
+      ],
     },
-    { name: "IINA", url: "https://iina.io/", note: "مک" },
+    {
+      name: "IINA",
+      url: "https://iina.io/",
+      note: "مک",
+      sources: [
+        src("سایت رسمی", "https://iina.io/"),
+        src("گیت‌هاب", "https://github.com/iina/iina/releases"),
+      ],
+    },
   ];
   return platform === "windows"
     ? desktop.filter((p) => p.note.includes("ویندوز"))

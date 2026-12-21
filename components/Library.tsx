@@ -36,6 +36,7 @@ import {
   Copy,
   Empty,
   Grid,
+  PlayerInstallList,
   useShell,
 } from "./shared";
 
@@ -593,14 +594,7 @@ export function Settings() {
             <p>
               یکی از پلیرهای زیر را نصب کن تا فیلم و سریال مستقیم داخلش پخش شود.
             </p>
-            <div className="playerInstallList">
-              {playerInstalls(platform).map((p) => (
-                <a key={p.name} href={p.url} target="_blank" rel="noreferrer">
-                  <b>{p.name}</b>
-                  <small>{p.note}</small>
-                </a>
-              ))}
-            </div>
+            <PlayerInstallList players={playerInstalls(platform)} />
             <div className="confirmActions">
               <button
                 className="confirmStay"

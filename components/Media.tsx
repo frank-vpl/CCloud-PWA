@@ -45,6 +45,7 @@ import {
   useShell,
   type Selection,
   type Layer,
+  PlayerInstallList,
 } from "./shared";
 import { Hero } from "./Home";
 
@@ -101,14 +102,7 @@ function VLCHelp() {
           <small>یک بار اجرا کن</small>
         </a>
       )}
-      <div className="playerInstallList">
-        {playerInstalls(platform).map((p) => (
-          <a key={p.name} href={p.url} rel="noreferrer" target="_blank">
-            <b>نصب {p.name}</b>
-            <small>{p.note}</small>
-          </a>
-        ))}
-      </div>
+      <PlayerInstallList players={playerInstalls(platform)} />
     </details>
   );
 }

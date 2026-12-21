@@ -445,3 +445,60 @@ export function ConfirmDialog({
     </div>
   );
 }
+
+export function PlayerInstallList({
+  players,
+}: {
+  players: {
+    name: string;
+    note: string;
+    sources: { label: string; url: string }[];
+  }[];
+}) {
+  const [picked, setPicked] = useState<(typeof players)[number] | null>(null);
+  return (
+    <>
+      <div className="playerInstallList">
+        {players.map((p) => (
+          <button key={p.name} onClick={() => setPicked(p)}>
+            <b>نصب {p.name}</b>
+            <small>{p.note}</small>
+          </button>
+        ))}
+      </div>
+      {picked && (
+        <div
+          className="confirmBackdrop"
+          role="presentation"
+          onClick={() => setPicked(null)}
+        >
+          <div
+            className="confirmCard"
+            role="dialog"
+            aria-modal="true"
+            aria-label={"نصب " + picked.name}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="confirmIcon" aria-hidden="true">
+              ▶️
+            </div>
+            <h3>{picked.name} را از کجا نصب می‌کنی؟</h3>
+            <div className="playerInstallList">
+              {picked.sources.map((s) => (
+                <a key={s.label} href={s.url} target="_blank" rel="noreferrer">
+                  <b>{s.label}</b>
+                  <small>{picked.name}</small>
+                </a>
+              ))}
+            </div>
+            <div className="confirmActions">
+              <button className="confirmStay" onClick={() => setPicked(null)}>
+                برگرد
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

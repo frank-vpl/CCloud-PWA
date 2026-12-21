@@ -1443,3 +1443,17 @@ dialog::backdrop {
 .playerHelp .playerInstallList {
   margin: 12px 0 2px;
 }
+.playerInstallList button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: right;
+}
