@@ -29,9 +29,6 @@ export default function NotFound() {
           <Link className="notFoundHome" href="/">
             🏠 برگرد به خانه
           </Link>
-          <Link className="notFoundSearch" href="/?tab=search">
-            🔍 جست‌وجو کن
-          </Link>
         </div>
         <p className="notFoundBrand" dir="ltr">
           CCloud
