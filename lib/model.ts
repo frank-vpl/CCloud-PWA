@@ -611,6 +611,13 @@ export function downloadManagers(value: string, platform: Platform): Player[] {
         ),
       },
       {
+        name: "Gopeed",
+        url: intent(
+          "com.gopeed.gopeed",
+          "https://play.google.com/store/apps/details?id=com.gopeed.gopeed",
+        ),
+      },
+      {
         name: "VLC",
         url: intent("org.videolan.vlc", vlcInstall.android),
       },
@@ -622,6 +629,8 @@ export function downloadManagers(value: string, platform: Platform): Player[] {
       { name: "iDownloader", url: "idownloader://" + url },
     ];
   return [
+    { name: "AB Download Manager", url: "abdm://" + url },
+    { name: "Gopeed", url: "gopeed://" + url },
     { name: "IDM", url: "idm://" + url },
     { name: "FDM", url: "fdm://" + url },
     { name: "Motrix", url: "motrix://" + url },
