@@ -32,7 +32,7 @@ export async function GET(req: Request) {
     return Response.json({ error: "login" }, { status: 401, headers });
   try {
     const response = await fetch(
-      "http://127.0.0.1:48081/internal/history?sid=" + match[1],
+      "http://127.0.0.1:48081/internal/favorites?sid=" + match[1],
       {
         cache: "no-store",
         signal: AbortSignal.timeout(8000),
