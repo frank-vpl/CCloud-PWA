@@ -115,8 +115,24 @@ issue a free Let's Encrypt certificate with
 `certbot --nginx -d pwa.example.com` (auto-renewal included), run the app on
 `127.0.0.1:48082`, and reload Nginx. A `Dockerfile` is included too.
 
-> ⚠️ Without the companion [Telegram bot](https://github.com/frank-vpl/CCloud-Telegram)
-> running on loopback, login and sync cannot work — the catalog stays locked.
+> ## ⚠️ Required: run the Telegram bot on the same server
+>
+> **This PWA does not work on its own.** You must also run the companion
+> [CCloud Telegram bot](https://github.com/frank-vpl/CCloud-Telegram) **on the
+> same server** and keep the two synced together:
+>
+> 1. Install and start the bot first, following its README, so its internal
+>    API listens on `127.0.0.1:48081`.
+> 2. Run this PWA on the same machine (default `127.0.0.1:48082` behind
+>    Nginx). If the bot listens elsewhere, set `CCLOUD_BOT_URL` to its
+>    loopback address.
+> 3. Never expose the bot's internal API to the internet and never proxy it
+>    in Nginx — the PWA reaches it over loopback only.
+>
+> Login codes, 30-day sessions, playback history, **favorites sync**,
+> subscription status, the shared free daily limit and the most-downloaded
+> chart all live in the bot. Without it running and synced, nobody can log
+> in and the catalog stays locked.
 
 ## 🗂️ Project structure
 
