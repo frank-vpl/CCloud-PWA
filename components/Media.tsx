@@ -202,16 +202,16 @@ function Choices({
         </div>
         {isPicked && (
           <div className="playerChips">
-            <button
-              onClick={async (e) => {
-                if (await open(e, "stream", s, s.url, false, true))
-                  setPlaying(s.url);
-              }}
-            >
-              {platform === "tv"
-                ? "▶ پخش با پلیر تلویزیون"
-                : "▶ پخش داخل مرورگر"}
-            </button>
+            {platform === "tv" && (
+              <button
+                onClick={async (e) => {
+                  if (await open(e, "stream", s, s.url, false, true))
+                    setPlaying(s.url);
+                }}
+              >
+                ▶ پخش با پلیر تلویزیون
+              </button>
+            )}
             {platform !== "tv" && (
               <>
                 <a
