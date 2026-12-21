@@ -401,3 +401,47 @@ export function Sheet({
     </dialog>
   );
 }
+
+export function ConfirmDialog({
+  icon,
+  title,
+  text,
+  okLabel,
+  cancelLabel = "نه، برگرد",
+  onOk,
+  onCancel,
+}: {
+  icon: string;
+  title: string;
+  text: string;
+  okLabel: string;
+  cancelLabel?: string;
+  onOk: () => void;
+  onCancel: () => void;
+}) {
+  return (
+    <div className="confirmBackdrop" role="presentation" onClick={onCancel}>
+      <div
+        className="confirmCard"
+        role="alertdialog"
+        aria-modal="true"
+        aria-label={title}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="confirmIcon" aria-hidden="true">
+          {icon}
+        </div>
+        <h3>{title}</h3>
+        <p>{text}</p>
+        <div className="confirmActions">
+          <button className="confirmStay" onClick={onCancel}>
+            {cancelLabel}
+          </button>
+          <button className="confirmLeave" onClick={onOk}>
+            {okLabel}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -29,10 +29,19 @@ import {
 } from "../lib/model";
 import { usePlatform } from "./Media";
 import { type Prefs } from "../lib/client";
-import { Artwork, Bolt, Copy, Empty, Grid, useShell } from "./shared";
+import {
+  Artwork,
+  Bolt,
+  ConfirmDialog,
+  Copy,
+  Empty,
+  Grid,
+  useShell,
+} from "./shared";
 
 export function Favorites() {
   const { data, setData, say } = useShell();
+  const [askClear, setAskClear] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const [term, set] = useState("");
   const shown = data.saved.filter((f) =>
@@ -109,20 +118,29 @@ export function Favorites() {
           className="iconbutton quiet danger"
           aria-label="حذف کل فهرست"
           disabled={!data.saved.length}
-          onClick={() => {
-            if (confirm("همهٔ علاقه‌مندی‌ها حذف شوند؟")) {
-              setData((old) => ({ ...old, saved: [] }));
-              fetch("/api/favorites", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ clear: true }),
-              }).catch(() => {});
-            }
-          }}
+          onClick={() => setAskClear(true)}
         >
           <Trash2 size={18} />
         </button>
       </div>
+      {askClear && (
+        <ConfirmDialog
+          icon="🗑️"
+          title="همهٔ علاقه‌مندی‌ها حذف شوند؟"
+          text="این کار تو ربات تلگرام هم اعمال می‌شود و برگشت‌پذیر نیست."
+          okLabel="آره، حذف کن"
+          onCancel={() => setAskClear(false)}
+          onOk={() => {
+            setAskClear(false);
+            setData((old) => ({ ...old, saved: [] }));
+            fetch("/api/favorites", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ clear: true }),
+            }).catch(() => {});
+          }}
+        />
+      )}
       {data.saved.length > 8 && (
         <input
           className="field spaced"
@@ -149,6 +167,7 @@ export function Records({ downloads = false }: { downloads?: boolean }) {
   const [bot, setBot] = useState<
     { at: number; film: (typeof data.recent)[number]["film"] }[]
   >([]);
+  const [askClear, setAskClear] = useState(false);
   useEffect(() => {
     if (downloads) return;
     fetch("/api/history", { cache: "no-store" })
@@ -196,22 +215,31 @@ export function Records({ downloads = false }: { downloads?: boolean }) {
           <button
             className="iconbutton quiet danger"
             aria-label="پاک کردن سوابق"
-            onClick={() => {
-              if (confirm("همهٔ موارد این بخش پاک شوند؟")) {
-                setData((old) => ({ ...old, [category]: [] }));
-                setBot([]);
-                if (!downloads)
-                  fetch("/api/history", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ clear: true }),
-                  }).catch(() => {});
-              }
-            }}
+            onClick={() => setAskClear(true)}
           >
             <Trash2 size={18} />
           </button>
         </div>
+      )}
+      {askClear && (
+        <ConfirmDialog
+          icon="🗑️"
+          title="همهٔ موارد این بخش پاک شوند؟"
+          text="سوابق تو ربات تلگرام هم پاک می‌شود و برگشت‌پذیر نیست."
+          okLabel="آره، پاک کن"
+          onCancel={() => setAskClear(false)}
+          onOk={() => {
+            setAskClear(false);
+            setData((old) => ({ ...old, [category]: [] }));
+            setBot([]);
+            if (!downloads)
+              fetch("/api/history", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ clear: true }),
+              }).catch(() => {});
+          }}
+        />
       )}
       {list.length ? (
         <div className="visits">
@@ -394,6 +422,7 @@ function Profile() {
 }
 export function Settings() {
   const { prefs, setPrefs, open, go } = useShell();
+  const [askCache, setAskCache] = useState(false);
   const platform = usePlatform();
   const device =
     platform === "ios"
@@ -482,14 +511,20 @@ export function Settings() {
           پخش لینک مستقیم
           <ChevronLeft />
         </button>
-        <button
-          onClick={async () => {
-            if (
-              !confirm(
-                "همهٔ کش مرورگر برای سی‌کلاد پاک شود؟ ورودت سر جایش می‌ماند.",
-              )
-            )
-              return;
+        <button onClick={() => setAskCache(true)}>
+          <Trash2 />
+          پاک کردن کش مرورگر
+          <ChevronLeft />
+        </button>
+      </div>
+      {askCache && (
+        <ConfirmDialog
+          icon="🧹"
+          title="کش مرورگر پاک شود؟"
+          text="همهٔ کش سی‌کلاد در مرورگر پاک و صفحه تازه بارگذاری می‌شود؛ ورودت سر جایش می‌ماند."
+          okLabel="آره، پاک کن"
+          onCancel={() => setAskCache(false)}
+          onOk={async () => {
             try {
               if ("caches" in window)
                 for (const name of await caches.keys())
@@ -502,12 +537,8 @@ export function Settings() {
             } catch {}
             location.reload();
           }}
-        >
-          <Trash2 />
-          پاک کردن کش مرورگر
-          <ChevronLeft />
-        </button>
-      </div>
+        />
+      )}
       <h2>نسخه‌های دیگر سی‌کلاد</h2>
       <div className="group">
         <a

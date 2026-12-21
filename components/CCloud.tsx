@@ -39,6 +39,7 @@ import {
   type Tab,
   type Layer,
   useShell,
+  ConfirmDialog,
 } from "./shared";
 import Home from "./Home";
 import { Detail, Overlay } from "./Media";
@@ -352,6 +353,7 @@ export default function CCloud() {
   const [prefs, setPrefs] = useState<Prefs>(initialPrefs);
   const [mounted, setMounted] = useState(false);
   const [toast, setToast] = useState("");
+  const [copyFail, setCopyFail] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const say = useCallback((text: string) => {
     setToast(text);
@@ -534,7 +536,7 @@ export default function CCloud() {
       }
       say("کپی شد");
     } catch {
-      window.prompt("برای کپی، متن را انتخاب کن.", value);
+      setCopyFail(value);
       throw Error("copy");
     }
   }
@@ -577,6 +579,17 @@ export default function CCloud() {
     copy,
     record,
   };
+  const copyDialog = copyFail ? (
+    <ConfirmDialog
+      icon="📋"
+      title="کپی خودکار نشد"
+      text={copyFail}
+      okLabel="بستن"
+      cancelLabel="بستن"
+      onCancel={() => setCopyFail("")}
+      onOk={() => setCopyFail("")}
+    />
+  ) : null;
   if (auth === "checking")
     return (
       <main
@@ -590,6 +603,7 @@ export default function CCloud() {
   if (auth === "out") return <Login done={() => setAuth("in")} />;
   return (
     <Store.Provider value={shell}>
+      {copyDialog}
       <div
         className={
           "screen" +
