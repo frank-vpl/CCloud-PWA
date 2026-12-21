@@ -259,6 +259,8 @@ function Choices({
             <div className="playerInstallList">
               <a
                 href={downloading.url}
+                target="_blank"
+                rel="noreferrer"
                 onClick={(e) => {
                   setDownloading(null);
                   open(e, "download", downloading, downloading.url);
