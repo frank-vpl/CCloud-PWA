@@ -601,7 +601,7 @@ export default function CCloud() {
     }
   }
   const record: Shell["record"] = (action, sel, label, source) => {
-    if (!prefs.history || trailer(source)) return;
+    if (trailer(source)) return;
     const { film, season = -1, episode = -1 } = sel;
     const group = action === "stream" ? "recent" : "downloads";
     const id =

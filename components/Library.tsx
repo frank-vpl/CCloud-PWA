@@ -532,16 +532,6 @@ export function Settings() {
           </select>
           <ChevronDown />
         </label>
-        <label>
-          <History />
-          ذخیرهٔ سوابق
-          <input
-            type="checkbox"
-            role="switch"
-            checked={prefs.history}
-            onChange={(e) => change({ history: e.target.checked })}
-          />
-        </label>
         <button onClick={() => go("history")}>
           <History />
           تاریخچهٔ پخش
