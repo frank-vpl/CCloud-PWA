@@ -515,23 +515,6 @@ export function Settings() {
           </select>
           <ChevronDown />
         </label>
-        <label>
-          <Settings2 />
-          کیفیت پیشنهادی
-          <select
-            aria-label="کیفیت پیشنهادی"
-            value={prefs.quality}
-            onChange={(e) => change({ quality: e.target.value })}
-          >
-            <option value="">پیش‌فرض</option>
-            {[480, 720, 1080, 2160].map((n) => (
-              <option value={n} key={n}>
-                {n}p
-              </option>
-            ))}
-          </select>
-          <ChevronDown />
-        </label>
         <button onClick={() => go("history")}>
           <History />
           تاریخچهٔ پخش
