@@ -35,6 +35,7 @@ import {
   players,
   playerInstalls,
   downloadManagers,
+  downloadManagerInstalls,
 } from "../lib/model";
 import { useCatalog } from "../lib/client";
 import {
@@ -104,6 +105,8 @@ function VLCHelp() {
         </a>
       )}
       <PlayerInstallList players={playerInstalls(platform)} />
+      <h4 className="helpSubTitle">نصب دانلودمنیجر</h4>
+      <PlayerInstallList players={downloadManagerInstalls(platform)} />
     </details>
   );
 }

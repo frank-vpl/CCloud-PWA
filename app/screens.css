@@ -1457,3 +1457,7 @@ dialog::backdrop {
   cursor: pointer;
   text-align: right;
 }
+.helpSubTitle {
+  margin: 18px 0 4px;
+  font-size: 15px;
+}

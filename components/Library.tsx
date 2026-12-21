@@ -20,6 +20,7 @@ import {
   X,
 } from "lucide-react";
 import {
+  downloadManagerInstalls,
   fa,
   importFavorites,
   key,
@@ -480,6 +481,7 @@ export function Settings() {
   const { prefs, setPrefs, open, go } = useShell();
   const [askCache, setAskCache] = useState(false);
   const [askPlayers, setAskPlayers] = useState(false);
+  const [askManagers, setAskManagers] = useState(false);
   const platform = usePlatform();
   const device =
     platform === "ios"
@@ -556,6 +558,11 @@ export function Settings() {
           نصب پلیر
           <ChevronLeft />
         </button>
+        <button onClick={() => setAskManagers(true)}>
+          <Download />
+          نصب دانلودمنیجر
+          <ChevronLeft />
+        </button>
         {platform === "windows" && (
           <a href="/vlc-protocol.reg" download>
             <TrafficCone />
@@ -599,6 +606,39 @@ export function Settings() {
               <button
                 className="confirmStay"
                 onClick={() => setAskPlayers(false)}
+              >
+                بستن
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {askManagers && (
+        <div
+          className="confirmBackdrop"
+          role="presentation"
+          onClick={() => setAskManagers(false)}
+        >
+          <div
+            className="confirmCard playerList"
+            role="dialog"
+            aria-modal="true"
+            aria-label="نصب دانلودمنیجر"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="confirmIcon" aria-hidden="true">
+              ⬇️
+            </div>
+            <h3>نصب دانلودمنیجر</h3>
+            <p>
+              یکی از دانلودمنیجرهای زیر را نصب کن تا دانلودها سریع‌تر و قابل
+              ادامه باشند.
+            </p>
+            <PlayerInstallList players={downloadManagerInstalls(platform)} />
+            <div className="confirmActions">
+              <button
+                className="confirmStay"
+                onClick={() => setAskManagers(false)}
               >
                 بستن
               </button>

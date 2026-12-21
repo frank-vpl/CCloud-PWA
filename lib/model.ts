@@ -637,3 +637,129 @@ export function downloadManagers(value: string, platform: Platform): Player[] {
     { name: "JDownloader", url: "jdownloader://" + url },
   ];
 }
+export function downloadManagerInstalls(platform: Platform): PlayerInstall[] {
+  if (platform === "android")
+    return [
+      {
+        name: "1DM",
+        url: "https://play.google.com/store/apps/details?id=idm.internet.download.manager",
+        note: "",
+        sources: [
+          src(
+            "گوگل‌پلی",
+            "https://play.google.com/store/apps/details?id=idm.internet.download.manager",
+          ),
+        ],
+      },
+      {
+        name: "ADM",
+        url: "https://play.google.com/store/apps/details?id=com.dv.adm",
+        note: "",
+        sources: [
+          src(
+            "گوگل‌پلی",
+            "https://play.google.com/store/apps/details?id=com.dv.adm",
+          ),
+          src("سایت رسمی", "https://www.dvgetapp.com/"),
+        ],
+      },
+      {
+        name: "FDM",
+        url: "https://play.google.com/store/apps/details?id=org.freedownloadmanager.fdm",
+        note: "",
+        sources: [
+          src(
+            "گوگل‌پلی",
+            "https://play.google.com/store/apps/details?id=org.freedownloadmanager.fdm",
+          ),
+          src("سایت رسمی", "https://www.freedownloadmanager.org/"),
+        ],
+      },
+      {
+        name: "Gopeed",
+        url: "https://play.google.com/store/apps/details?id=com.gopeed.gopeed",
+        note: "",
+        sources: [
+          src(
+            "گوگل‌پلی",
+            "https://play.google.com/store/apps/details?id=com.gopeed.gopeed",
+          ),
+          src("سایت رسمی", "https://gopeed.com/"),
+          src("گیت‌هاب", "https://github.com/GopeedLab/gopeed/releases"),
+        ],
+      },
+    ];
+  if (platform === "ios")
+    return [
+      {
+        name: "Documents",
+        url: "https://apps.apple.com/app/id364901807",
+        note: "",
+        sources: [
+          src("اپ استور", "https://apps.apple.com/app/id364901807"),
+          src("سایت رسمی", "https://readdle.com/documents"),
+        ],
+      },
+      {
+        name: "iDownloader",
+        url: "https://apps.apple.com/search?term=iDownloader",
+        note: "",
+        sources: [
+          src("اپ استور", "https://apps.apple.com/search?term=iDownloader"),
+        ],
+      },
+    ];
+  const desktop: PlayerInstall[] = [
+    {
+      name: "AB Download Manager",
+      url: "https://abdownloadmanager.com/",
+      note: "ویندوز · لینوکس · مک",
+      sources: [
+        src("سایت رسمی", "https://abdownloadmanager.com/"),
+        src(
+          "گیت‌هاب",
+          "https://github.com/amir1376/ab-download-manager/releases",
+        ),
+      ],
+    },
+    {
+      name: "Gopeed",
+      url: "https://gopeed.com/",
+      note: "ویندوز · لینوکس · مک",
+      sources: [
+        src("سایت رسمی", "https://gopeed.com/"),
+        src("گیت‌هاب", "https://github.com/GopeedLab/gopeed/releases"),
+      ],
+    },
+    {
+      name: "IDM",
+      url: "https://www.internetdownloadmanager.com/",
+      note: "ویندوز",
+      sources: [src("سایت رسمی", "https://www.internetdownloadmanager.com/")],
+    },
+    {
+      name: "FDM",
+      url: "https://www.freedownloadmanager.org/",
+      note: "ویندوز · لینوکس · مک",
+      sources: [src("سایت رسمی", "https://www.freedownloadmanager.org/")],
+    },
+    {
+      name: "Motrix",
+      url: "https://motrix.app/",
+      note: "ویندوز · لینوکس · مک",
+      sources: [
+        src("سایت رسمی", "https://motrix.app/"),
+        src("گیت‌هاب", "https://github.com/agalwood/Motrix/releases"),
+      ],
+    },
+    {
+      name: "JDownloader",
+      url: "https://jdownloader.org/download/index",
+      note: "ویندوز · لینوکس · مک",
+      sources: [src("سایت رسمی", "https://jdownloader.org/download/index")],
+    },
+  ];
+  return platform === "windows"
+    ? desktop.filter((p) => p.note.includes("ویندوز"))
+    : desktop;
+}
