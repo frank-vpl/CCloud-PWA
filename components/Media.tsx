@@ -441,7 +441,16 @@ export function Overlay({ layer, close }: { layer: Layer; close: () => void }) {
   if (layer.type === "description")
     return (
       <Sheet title={nameOf(layer.film)} close={close}>
-        <Copy text={describe(layer.film)} label="کپی متن" word />
+        <Copy
+          text={describe(layer.film)}
+          label="کپی متن"
+          word
+          toast={
+            "متن " +
+            (layer.film.type === "movie" ? "فیلم" : "سریال") +
+            " کپی شد"
+          }
+        />
         <p className="lines">{layer.film.description}</p>
       </Sheet>
     );
@@ -601,7 +610,14 @@ export function Detail({ sel }: { sel: Selection }) {
                 توضیحات کامل
               </button>
             )}
-            <Copy label="کپی متن" text={describe(f)} word />
+            <Copy
+              label="کپی متن"
+              text={describe(f)}
+              word
+              toast={
+                "متن " + (f.type === "movie" ? "فیلم" : "سریال") + " کپی شد"
+              }
+            />
           </div>
         </section>
       </div>

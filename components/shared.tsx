@@ -322,10 +322,12 @@ export function Copy({
   text,
   label = "کپی لینک",
   word = false,
+  toast = "لینک دانلود کپی شد",
 }: {
   text: string;
   label?: string;
   word?: boolean;
+  toast?: string;
 }) {
   const { copy, say } = useShell();
   const [ok, set] = useState(false);
@@ -336,7 +338,7 @@ export function Copy({
       onClick={async () => {
         try {
           await copy(text);
-          say("لینک دانلود کپی شد");
+          say(toast);
           set(true);
           setTimeout(() => set(false), 1650);
         } catch {}
